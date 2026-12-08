@@ -1,1 +1,434 @@
-{}
+{
+  "return|economy|长荣航空BR087|2026-12-27 23:30": {
+    "price": 4465.0,
+    "first_seen": "2026-12-08 12:53:00",
+    "last_notified": "2026-12-08 12:53:00",
+    "seat_category": "economy",
+    "direction": "return",
+    "dep_date": "2026-12-27",
+    "miss_count": 0
+  },
+  "return|economy|厦航MF882 > 厦航MF825|2026-12-27 19:45": {
+    "price": 2579.0,
+    "first_seen": "2026-12-08 12:53:00",
+    "last_notified": "2026-12-08 12:53:00",
+    "seat_category": "economy",
+    "direction": "return",
+    "dep_date": "2026-12-27",
+    "miss_count": 0
+  },
+  "return|economy|国泰航空CX479 > 国泰航空CX261|2026-12-27 21:15": {
+    "price": 4213.0,
+    "first_seen": "2026-12-08 12:53:00",
+    "last_notified": "2026-12-08 12:53:00",
+    "seat_category": "economy",
+    "direction": "return",
+    "dep_date": "2026-12-27",
+    "miss_count": 0
+  },
+  "return|economy|中华航空CI8501 > 东航MU553|2026-12-27 19:10": {
+    "price": 5197.0,
+    "first_seen": "2026-12-08 12:53:00",
+    "last_notified": "2026-12-08 12:53:00",
+    "seat_category": "economy",
+    "direction": "return",
+    "dep_date": "2026-12-27",
+    "miss_count": 0
+  },
+  "return|economy|泰国国际航空TG637 > 泰国国际航空TG932|2026-12-27 07:55": {
+    "price": 4626.0,
+    "first_seen": "2026-12-08 12:53:00",
+    "last_notified": "2026-12-08 12:53:00",
+    "seat_category": "economy",
+    "direction": "return",
+    "dep_date": "2026-12-27",
+    "miss_count": 0
+  },
+  "return|economy|土耳其航空TK025 > 土耳其航空TK1821|2026-12-27 22:00": {
+    "price": 4046.0,
+    "first_seen": "2026-12-08 12:53:00",
+    "last_notified": "2026-12-08 12:53:00",
+    "seat_category": "economy",
+    "direction": "return",
+    "dep_date": "2026-12-27",
+    "miss_count": 0
+  },
+  "return|economy|法国航空AF4161 > 法国航空AF267|2026-12-27 07:50": {
+    "price": 5832.0,
+    "first_seen": "2026-12-08 12:53:00",
+    "last_notified": "2026-12-08 12:53:00",
+    "seat_category": "economy",
+    "direction": "return",
+    "dep_date": "2026-12-27",
+    "miss_count": 0
+  },
+  "return|economy|国航CA190 > 国航CA875|2026-12-27 18:45": {
+    "price": 4883.0,
+    "first_seen": "2026-12-08 12:53:00",
+    "last_notified": "2026-12-08 12:53:00",
+    "seat_category": "economy",
+    "direction": "return",
+    "dep_date": "2026-12-27",
+    "miss_count": 0
+  },
+  "return|economy|南航CZ3098 > 南航CZ347|2026-12-27 15:30": {
+    "price": 4567.0,
+    "first_seen": "2026-12-08 12:53:00",
+    "last_notified": "2026-12-08 12:53:00",
+    "seat_category": "economy",
+    "direction": "return",
+    "dep_date": "2026-12-27",
+    "miss_count": 0
+  },
+  "return|economy|长荣航空BR385 > 越南航空VN019|2026-12-27 14:50": {
+    "price": 6838.0,
+    "first_seen": "2026-12-08 12:53:00",
+    "last_notified": "2026-12-08 12:53:00",
+    "seat_category": "economy",
+    "direction": "return",
+    "dep_date": "2026-12-27",
+    "miss_count": 0
+  },
+  "return|economy|长荣航空BR087|2026-12-29 23:30": {
+    "price": 6462.0,
+    "first_seen": "2026-12-08 12:53:00",
+    "last_notified": "2026-12-08 12:53:00",
+    "seat_category": "economy",
+    "direction": "return",
+    "dep_date": "2026-12-29",
+    "miss_count": 0
+  },
+  "return|economy|国泰航空CX479 > 国泰航空CX261|2026-12-29 21:15": {
+    "price": 4213.0,
+    "first_seen": "2026-12-08 12:53:00",
+    "last_notified": "2026-12-08 12:53:00",
+    "seat_category": "economy",
+    "direction": "return",
+    "dep_date": "2026-12-29",
+    "miss_count": 0
+  },
+  "return|economy|中华航空CI8501 > 东航MU553|2026-12-29 19:10": {
+    "price": 5197.0,
+    "first_seen": "2026-12-08 12:53:00",
+    "last_notified": "2026-12-08 12:53:00",
+    "seat_category": "economy",
+    "direction": "return",
+    "dep_date": "2026-12-29",
+    "miss_count": 0
+  },
+  "return|economy|中华航空CI9387 > 法国航空AF1341|2026-12-29 00:50": {
+    "price": 4733.0,
+    "first_seen": "2026-12-08 12:53:00",
+    "last_notified": "2026-12-08 12:53:00",
+    "seat_category": "economy",
+    "direction": "return",
+    "dep_date": "2026-12-29",
+    "miss_count": 0
+  },
+  "return|economy|中华航空CI061 > 神鹰航空DE4302|2026-12-29 23:30": {
+    "price": 5372.0,
+    "first_seen": "2026-12-08 12:53:00",
+    "last_notified": "2026-12-08 12:53:00",
+    "seat_category": "economy",
+    "direction": "return",
+    "dep_date": "2026-12-29",
+    "miss_count": 0
+  },
+  "return|economy|土耳其航空TK025 > 土耳其航空TK1821|2026-12-29 22:00": {
+    "price": 4461.0,
+    "first_seen": "2026-12-08 12:53:00",
+    "last_notified": "2026-12-08 12:53:00",
+    "seat_category": "economy",
+    "direction": "return",
+    "dep_date": "2026-12-29",
+    "miss_count": 0
+  },
+  "return|economy|中华航空CI081 > 英国航空BA322|2026-12-29 10:25": {
+    "price": 5471.0,
+    "first_seen": "2026-12-08 12:53:00",
+    "last_notified": "2026-12-08 12:53:00",
+    "seat_category": "economy",
+    "direction": "return",
+    "dep_date": "2026-12-29",
+    "miss_count": 0
+  },
+  "return|economy|法国航空AF4161 > 法国航空AF267|2026-12-29 07:50": {
+    "price": 6578.0,
+    "first_seen": "2026-12-08 12:53:00",
+    "last_notified": "2026-12-08 12:53:00",
+    "seat_category": "economy",
+    "direction": "return",
+    "dep_date": "2026-12-29",
+    "miss_count": 0
+  },
+  "return|economy|阿提哈德EY899 > 阿提哈德EY031|2026-12-29 18:40": {
+    "price": 2364.0,
+    "first_seen": "2026-12-08 12:53:00",
+    "last_notified": "2026-12-08 12:53:00",
+    "seat_category": "economy",
+    "direction": "return",
+    "dep_date": "2026-12-29",
+    "miss_count": 0
+  },
+  "return|economy|中华航空CI061 > 神鹰航空DE4302|2027-01-02 23:30": {
+    "price": 6104.0,
+    "first_seen": "2026-12-08 12:53:00",
+    "last_notified": "2026-12-08 12:53:00",
+    "seat_category": "economy",
+    "direction": "return",
+    "dep_date": "2027-01-02",
+    "miss_count": 0
+  },
+  "return|economy|中华航空CI067 > 泛航航空TO4391|2027-01-02 23:45": {
+    "price": 6707.0,
+    "first_seen": "2026-12-08 12:53:00",
+    "last_notified": "2026-12-08 12:53:00",
+    "seat_category": "economy",
+    "direction": "return",
+    "dep_date": "2027-01-02",
+    "miss_count": 0
+  },
+  "return|economy|中华航空CI075 > 泛航航空TO3911|2027-01-02 23:25": {
+    "price": 6762.0,
+    "first_seen": "2026-12-08 12:53:00",
+    "last_notified": "2026-12-08 12:53:00",
+    "seat_category": "economy",
+    "direction": "return",
+    "dep_date": "2027-01-02",
+    "miss_count": 0
+  },
+  "return|economy|长荣航空BR087|2027-01-03 23:05": {
+    "price": 6462.0,
+    "first_seen": "2026-12-08 12:53:00",
+    "last_notified": "2026-12-08 12:53:00",
+    "seat_category": "economy",
+    "direction": "return",
+    "dep_date": "2027-01-03",
+    "miss_count": 0
+  },
+  "return|economy|中华航空CI061 > 神鹰航空DE4302|2027-01-03 23:30": {
+    "price": 6097.0,
+    "first_seen": "2026-12-08 12:53:00",
+    "last_notified": "2026-12-08 12:53:00",
+    "seat_category": "economy",
+    "direction": "return",
+    "dep_date": "2027-01-03",
+    "miss_count": 0
+  },
+  "return|economy|长荣航空BR087|2027-01-07 23:05": {
+    "price": 4458.0,
+    "first_seen": "2026-12-08 12:53:00",
+    "last_notified": "2026-12-08 12:53:00",
+    "seat_category": "economy",
+    "direction": "return",
+    "dep_date": "2027-01-07",
+    "miss_count": 0
+  },
+  "return|economy|立荣航空B7502 > 东航MU569|2027-01-07 08:00": {
+    "price": 6864.0,
+    "first_seen": "2026-12-08 12:53:00",
+    "last_notified": "2026-12-08 12:53:00",
+    "seat_category": "economy",
+    "direction": "return",
+    "dep_date": "2027-01-07",
+    "miss_count": 0
+  },
+  "return|economy|国泰航空CX479 > 国泰航空CX261|2027-01-07 21:15": {
+    "price": 4968.0,
+    "first_seen": "2026-12-08 12:53:00",
+    "last_notified": "2026-12-08 12:53:00",
+    "seat_category": "economy",
+    "direction": "return",
+    "dep_date": "2027-01-07",
+    "miss_count": 0
+  },
+  "return|economy|中华航空CI9387 > 法国航空AF1341|2027-01-07 00:50": {
+    "price": 5512.0,
+    "first_seen": "2026-12-08 12:53:00",
+    "last_notified": "2026-12-08 12:53:00",
+    "seat_category": "economy",
+    "direction": "return",
+    "dep_date": "2027-01-07",
+    "miss_count": 0
+  },
+  "return|economy|泰国国际航空TG637 > 泰国国际航空TG932|2027-01-07 07:55": {
+    "price": 6189.0,
+    "first_seen": "2026-12-08 12:53:00",
+    "last_notified": "2026-12-08 12:53:00",
+    "seat_category": "economy",
+    "direction": "return",
+    "dep_date": "2027-01-07",
+    "miss_count": 0
+  },
+  "return|economy|大韩航空KE5692 > 大韩航空KE5901|2027-01-07 07:50": {
+    "price": 6238.0,
+    "first_seen": "2026-12-08 12:53:00",
+    "last_notified": "2026-12-08 12:53:00",
+    "seat_category": "economy",
+    "direction": "return",
+    "dep_date": "2027-01-07",
+    "miss_count": 0
+  },
+  "return|economy|马来西亚航空MH367 > 马来西亚航空MH020|2027-01-07 15:10": {
+    "price": 4820.0,
+    "first_seen": "2026-12-08 12:53:00",
+    "last_notified": "2026-12-08 12:53:00",
+    "seat_category": "economy",
+    "direction": "return",
+    "dep_date": "2027-01-07",
+    "miss_count": 0
+  },
+  "return|economy|长荣航空BR087|2027-01-08 23:05": {
+    "price": 5352.0,
+    "first_seen": "2026-12-08 12:53:00",
+    "last_notified": "2026-12-08 12:53:00",
+    "seat_category": "economy",
+    "direction": "return",
+    "dep_date": "2027-01-08",
+    "miss_count": 0
+  },
+  "return|economy|厦航MF882 > 厦航MF825|2027-01-08 19:45": {
+    "price": 5449.0,
+    "first_seen": "2026-12-08 12:53:00",
+    "last_notified": "2026-12-08 12:53:00",
+    "seat_category": "economy",
+    "direction": "return",
+    "dep_date": "2027-01-08",
+    "miss_count": 0
+  },
+  "return|economy|国泰航空CX479 > 国泰航空CX261|2027-01-08 21:15": {
+    "price": 6630.0,
+    "first_seen": "2026-12-08 12:53:00",
+    "last_notified": "2026-12-08 12:53:00",
+    "seat_category": "economy",
+    "direction": "return",
+    "dep_date": "2027-01-08",
+    "miss_count": 0
+  },
+  "return|economy|泰国国际航空TG637 > 泰国国际航空TG932|2027-01-08 07:55": {
+    "price": 6230.0,
+    "first_seen": "2026-12-08 12:53:00",
+    "last_notified": "2026-12-08 12:53:00",
+    "seat_category": "economy",
+    "direction": "return",
+    "dep_date": "2027-01-08",
+    "miss_count": 0
+  },
+  "return|economy|阿提哈德EY899 > 阿提哈德EY031|2027-01-08 18:40": {
+    "price": 2586.0,
+    "first_seen": "2026-12-08 12:53:00",
+    "last_notified": "2026-12-08 12:53:00",
+    "seat_category": "economy",
+    "direction": "return",
+    "dep_date": "2027-01-08",
+    "miss_count": 0
+  },
+  "return|economy|长荣航空BR087|2027-01-09 23:05": {
+    "price": 5359.0,
+    "first_seen": "2026-12-08 12:53:00",
+    "last_notified": "2026-12-08 12:53:00",
+    "seat_category": "economy",
+    "direction": "return",
+    "dep_date": "2027-01-09",
+    "miss_count": 0
+  },
+  "return|economy|国泰航空CX479 > 国泰航空CX261|2027-01-09 21:15": {
+    "price": 6630.0,
+    "first_seen": "2026-12-08 12:53:00",
+    "last_notified": "2026-12-08 12:53:00",
+    "seat_category": "economy",
+    "direction": "return",
+    "dep_date": "2027-01-09",
+    "miss_count": 0
+  },
+  "return|economy|泰国国际航空TG637 > 泰国国际航空TG932|2027-01-09 07:55": {
+    "price": 6660.0,
+    "first_seen": "2026-12-08 12:53:00",
+    "last_notified": "2026-12-08 12:53:00",
+    "seat_category": "economy",
+    "direction": "return",
+    "dep_date": "2027-01-09",
+    "miss_count": 0
+  },
+  "return|economy|阿提哈德EY899 > 阿提哈德EY031|2027-01-09 18:40": {
+    "price": 2348.0,
+    "first_seen": "2026-12-08 12:53:00",
+    "last_notified": "2026-12-08 12:53:00",
+    "seat_category": "economy",
+    "direction": "return",
+    "dep_date": "2027-01-09",
+    "miss_count": 0
+  },
+  "return|economy|马来峇迪航空OD699 > 马来西亚航空MH020|2027-01-09 16:00": {
+    "price": 5595.0,
+    "first_seen": "2026-12-08 12:53:00",
+    "last_notified": "2026-12-08 12:53:00",
+    "seat_category": "economy",
+    "direction": "return",
+    "dep_date": "2027-01-09",
+    "miss_count": 0
+  },
+  "return|economy|长荣航空BR087|2027-01-10 23:05": {
+    "price": 4458.0,
+    "first_seen": "2026-12-08 12:53:00",
+    "last_notified": "2026-12-08 12:53:00",
+    "seat_category": "economy",
+    "direction": "return",
+    "dep_date": "2027-01-10",
+    "miss_count": 0
+  },
+  "return|economy|厦航MF882 > 厦航MF825|2027-01-10 19:45": {
+    "price": 4249.0,
+    "first_seen": "2026-12-08 12:53:00",
+    "last_notified": "2026-12-08 12:53:00",
+    "seat_category": "economy",
+    "direction": "return",
+    "dep_date": "2027-01-10",
+    "miss_count": 0
+  },
+  "return|economy|国泰航空CX479 > 国泰航空CX261|2027-01-10 21:15": {
+    "price": 4423.0,
+    "first_seen": "2026-12-08 12:53:00",
+    "last_notified": "2026-12-08 12:53:00",
+    "seat_category": "economy",
+    "direction": "return",
+    "dep_date": "2027-01-10",
+    "miss_count": 0
+  },
+  "return|economy|中华航空CI8501 > 东航MU553|2027-01-10 19:10": {
+    "price": 6559.0,
+    "first_seen": "2026-12-08 12:53:00",
+    "last_notified": "2026-12-08 12:53:00",
+    "seat_category": "economy",
+    "direction": "return",
+    "dep_date": "2027-01-10",
+    "miss_count": 0
+  },
+  "return|economy|泰国国际航空TG637 > 泰国国际航空TG932|2027-01-10 07:55": {
+    "price": 6660.0,
+    "first_seen": "2026-12-08 12:53:00",
+    "last_notified": "2026-12-08 12:53:00",
+    "seat_category": "economy",
+    "direction": "return",
+    "dep_date": "2027-01-10",
+    "miss_count": 0
+  },
+  "return|economy|阿联酋航空EK367 > 阿联酋航空EK073|2027-01-10 23:00": {
+    "price": 4343.0,
+    "first_seen": "2026-12-08 12:53:00",
+    "last_notified": "2026-12-08 12:53:00",
+    "seat_category": "economy",
+    "direction": "return",
+    "dep_date": "2027-01-10",
+    "miss_count": 0
+  },
+  "return|economy|马来西亚航空MH367 > 马来西亚航空MH020|2027-01-10 15:10": {
+    "price": 4637.0,
+    "first_seen": "2026-12-08 12:53:00",
+    "last_notified": "2026-12-08 12:53:00",
+    "seat_category": "economy",
+    "direction": "return",
+    "dep_date": "2027-01-10",
+    "miss_count": 0
+  }
+}
