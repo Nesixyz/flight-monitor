@@ -1,29 +1,32 @@
 #!/usr/bin/python3
 # -*- coding: utf-8 -*-
 """
-机票价格监控（单程 / 往返）
+Flight price monitor (one-way or round-trip).
 
-数据源：飞猪官方 flyai-cli (search-flight)
-通知 : Server酱 (推送至微信)
-看板 : HTML (dashboard.html，GitHub Pages 部署)
+Data source : Fliggy flyai-cli (`flyai search-flight`)
+Notification: ServerChan (WeChat push)
+Dashboard   : static HTML (dashboard.html, deployed to GitHub Pages)
 
-模式：
-  - 单程：只配置 date_start/date_end，监控 origin→destination
-  - 往返：额外配置 return_date_start/return_date_end/min_nights/max_nights，
-          同时监控去程 origin→destination 与回程 destination→origin，
-          并按“在目的地停留 min~max 晚”自动配对出最低价往返组合
+Modes
+  - One-way   : set date_start/date_end only; monitors origin -> destination.
+  - Round-trip: also set return_date_start/return_date_end/min_nights/max_nights.
+                Monitors outbound (origin -> destination) and return
+                (destination -> origin) and pairs the cheapest combinations
+                that satisfy the stay length of min~max nights.
 
-筛选规则：
-  - 每个出发日期每次全量查询（已过去的日期自动跳过）
-  - 公务舱 价格 <= business_max_price，经济舱 价格 <= economy_max_price（单程价）
-  - 中转次数 <= max_transfers
-变化对比：与上次记录对比，标注 新增/降价/涨价/不再符合
+Filtering
+  - Every date in the window is queried on each run (past dates are skipped).
+  - Business fare <= business_max_price, economy fare <= economy_max_price
+    (tax-inclusive, per direction).
+  - Number of transfers <= max_transfers.
+Change tracking: compared with the previous run (new / drop / rise / no longer matching).
 
-三阶段动态频率（北京时间，飞猪额度优化；往返每轮约 32 次调用）：
-  - 阶段① 抓低价 (今天 ~ phase1_end)：1次/天 (12点)
-  - 阶段② 稳观察 (phase1_end ~ phase2_end)：2次/天 (0/12点)
-  - 阶段③ 冲刺期 (phase2_end ~ monitor_end)：3次/天 (0/12/18点)
-  cron 每天触发 3 次（北京 0/12/18 点），脚本按阶段决定是否执行
+Three-phase schedule (Beijing time, to stay within the API quota):
+  - Phase 1 (until phase1_end)           : 1 run/day  (12:00)
+  - Phase 2 (phase1_end ~ phase2_end)    : 2 runs/day (00:00, 12:00)
+  - Phase 3 (phase2_end ~ monitor_end)   : 3 runs/day (00:00, 12:00, 18:00)
+  The workflow cron fires 3 times a day; the script decides whether to run.
+  MANUAL_RUN=1 bypasses the time-slot check.
 """
 import json
 import subprocess
