@@ -1,6 +1,28 @@
-# ✈️ Flight Price Monitor
+<div align="center">
 
-Click a language to expand · 点击语言展开 · Cliquez sur une langue pour développer
+<h1>✈️ Flight Price Monitor</h1>
+
+<p><b>Track flight prices automatically · 自动监控机票价格 · Surveillez les prix des vols</b></p>
+
+<p>Fliggy <code>flyai-cli</code> + ServerChan WeChat alerts + GitHub Actions + a live GitHub Pages dashboard.<br>
+一次配置，定时查价，命中低价推送微信，看板随时查看。</p>
+
+<p>
+<a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-MIT-blue"></a>
+<img alt="Python" src="https://img.shields.io/badge/python-3.9%2B-green?logo=python&logoColor=white">
+<a href="https://github.com/Nesixyz/flight-monitor/actions/workflows/monitor.yml"><img alt="Monitor" src="https://img.shields.io/github/actions/workflow/status/Nesixyz/flight-monitor/monitor.yml?label=monitor&logo=githubactions&logoColor=white"></a>
+<img alt="Last commit" src="https://img.shields.io/github/last-commit/Nesixyz/flight-monitor">
+</p>
+
+<p>
+<a href="https://nesixyz.github.io/flight-monitor/">📊 Live dashboard · 在线看板</a> ·
+<a href="CONTRIBUTING.md">Contributing</a> ·
+<a href="https://github.com/Nesixyz/flight-monitor/issues">Issues</a>
+</p>
+
+<sub>Click a language below to expand · 点击下方语言展开 · Cliquez sur une langue ci-dessous</sub>
+
+</div>
 
 <details open>
 <summary><b>English</b></summary>
