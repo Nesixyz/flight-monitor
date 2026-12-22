@@ -486,17 +486,17 @@ def _is_trusted_booking_url(parsed):
             and any(host == d or host.endswith("." + d) for d in TRUSTED_BOOKING_DOMAINS))
 
 
-def _fetch_total_price(jump_url):
-    """从飞猪购票短链接 302 跳转的 Location 中提取含税总价 flp(xxx)，失败返回 None"""
+def _fetch_location(jump_url):
+    """GET the booking short link (trusted hosts only) and return the 302 Location header, or ""."""
     if not jump_url:
-        return None
+        return ""
     try:
         import http.client as http_client
         parsed = urllib.parse.urlsplit(jump_url)
         # The booking URL comes from an external API: never fetch arbitrary hosts.
         if not _is_trusted_booking_url(parsed):
             log.warning("拒绝非可信购票 URL host=%s", parsed.hostname)
-            return None
+            return ""
         host = (parsed.hostname or "").lower().rstrip(".")
         conn = http_client.HTTPSConnection(host, timeout=10)
         conn.request("GET", parsed.path + ("?" + parsed.query if parsed.query else ""), headers={
@@ -507,8 +507,17 @@ def _fetch_total_price(jump_url):
         resp = conn.getresponse()
         location = resp.getheader("Location", "")
         conn.close()
-        if not location:
-            return None
+        return location or ""
+    except Exception:
+        return ""
+
+
+def _fetch_total_price(jump_url):
+    """从飞猪购票短链接 302 跳转的 Location 中提取含税总价 flp(xxx)，失败返回 None"""
+    location = _fetch_location(jump_url)
+    if not location:
+        return None
+    try:
         params = urllib.parse.parse_qs(urllib.parse.urlparse(location).query)
         fpt = params.get("fpt", [""])[0]
         match = re.search(r"flp\((\d+)\)", fpt)
@@ -1433,8 +1442,14 @@ def main():
 
     if raw_samples:
         try:
+            sample = {}
+            for dr, it in raw_samples.items():
+                loc = _fetch_location(_extract_jump_url(it.get("jumpUrl", "")))
+                qs = urllib.parse.parse_qs(urllib.parse.urlparse(loc).query) if loc else {}
+                sample[dr] = {"item": it, "location": loc,
+                              "location_params": {k: v[0][:300] for k, v in qs.items()}}
             _atomic_write(BASE_DIR / "flyai_sample.json",
-                          json.dumps(raw_samples, ensure_ascii=False, indent=2))
+                          json.dumps(sample, ensure_ascii=False, indent=2))
         except Exception as e:  # diagnostics only, never fail the run
             log.warning("写入 flyai_sample.json 失败: %s", e)
 
