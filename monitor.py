@@ -1377,6 +1377,7 @@ def main():
     blocked = False
     unqueried = set()          # "方向|日期"：本轮未成功查询（风控跳过/接口失败）
     successful_queries = set() # "方向|日期"：本轮成功查询
+    raw_samples = {}           # direction -> first raw API item (diagnostics: which fields exist)
     unqueried_labels = []
     skip_parse = skip_transfer = skip_price = 0
 
@@ -1403,6 +1404,8 @@ def main():
         else:
             fail_count = 0
             successful_queries.add(tag)
+        if items and direction not in raw_samples:
+            raw_samples[direction] = items[0]
         for item in items:
             f = parse_flight(item, direction)
             if not f:
@@ -1427,6 +1430,13 @@ def main():
                 found[f["dedupe_key"]] = f
         if idx < len(tasks) - 1:
             time.sleep(cfg.get("query_interval_sec", 12))
+
+    if raw_samples:
+        try:
+            _atomic_write(BASE_DIR / "flyai_sample.json",
+                          json.dumps(raw_samples, ensure_ascii=False, indent=2))
+        except Exception as e:  # diagnostics only, never fail the run
+            log.warning("写入 flyai_sample.json 失败: %s", e)
 
     all_flights = list(found.values())
     log.info("筛选统计: parse失败=%d 中转过滤=%d 超价过滤=%d 命中=%d",
