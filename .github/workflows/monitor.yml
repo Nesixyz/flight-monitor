@@ -93,7 +93,7 @@ jobs:
             echo "状态无变化，跳过提交"
             exit 0
           fi
-          git commit -m "chore: 更新监控状态 $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          git commit -m "chore: update monitor state $(date -u +%Y-%m-%dT%H:%M:%SZ)"
           # pull --rebase + 重试，避免并发运行时 push 被拒导致状态丢失
           for i in 1 2 3; do
             # 清理可能存在的 unstaged changes（如 monitor.log 等），确保 rebase 不被阻塞
