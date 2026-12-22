@@ -1,15 +1,19 @@
 {
   "name": "flight-monitor",
   "version": "1.0.0",
-  "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "monitor": "python3 monitor.py"
   },
-  "keywords": [],
+  "keywords": [
+    "flight",
+    "price-monitor",
+    "github-actions"
+  ],
   "author": "",
-  "license": "ISC",
-  "description": "",
+  "license": "MIT",
+  "description": "Flight price monitor: Fliggy flyai-cli + ServerChan + GitHub Actions + GitHub Pages dashboard",
   "dependencies": {
     "@fly-ai/flyai-cli": "^1.0.16"
-  }
+  },
+  "private": true
 }
