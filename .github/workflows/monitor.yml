@@ -1,9 +1,15 @@
-name: 机票价格监控
+name: Flight price monitor
 
-# ⚠️ 重要：若修改 monitor.py 中的阶段小时集合（phase1_hours / phase2_hours / phase3_hours），
-#   必须同步修改下面的 cron 表达式，否则会出现"触发了但脚本跳过"或"漏触发"。
-# 对应关系：北京时间 = UTC + 8h
-#   阶段1 {12}       北京时间  →  UTC {4}          →  cron: '0 4 * * *'
+# IMPORTANT: if you change the hour sets in get_current_phase() (monitor.py),
+# update the cron below as well, or runs will be skipped or missed.
+# Beijing time = UTC + 8h:
+#   Phase 1 {12}        Beijing -> UTC {4}         cron: '0 4 * * *'
+#   Phase 2 {0,12}      Beijing -> UTC {16, 4}     cron: '0 4,16 * * *'
+#   Phase 3 {0,12,18}   Beijing -> UTC {16, 4, 10} cron: '0 4,10,16 * * *'
+# The cron below uses the full Phase 3 set; the script decides per phase whether to run.
+# A cron delay of up to one hour is tolerated (current or previous hour may match the slot).
+# NOTE: CI uses config.example.json (copied to config.json below). Edit that file to change settings.
+on: '0 4 * * *'
 #   阶段2 {0,12}     北京时间  →  UTC {16, 4}      →  cron: '0 4,16 * * *'
 #   阶段3 {0,12,18}  北京时间  →  UTC {16, 4, 10}  →  cron: '0 4,10,16 * * *'
 # 当前 cron 使用阶段3 的3个时间点全集，由脚本内按阶段决定是否执行。
