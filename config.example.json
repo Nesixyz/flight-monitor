@@ -1,4 +1,5 @@
 {
+  "_comment": "Template used by CI (copied to config.json on every run). Remove return_date_* for one-way search. See README.md.",
   "origin": "PAR",
   "destination": "SHA",
   "origin_name": "巴黎",
