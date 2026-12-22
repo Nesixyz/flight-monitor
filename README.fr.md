@@ -93,6 +93,14 @@ Prérequis : Python ≥ 3.9, Node.js ≥ 20, une clé API Fliggy flyai, une Send
 
 Quand vous changez de trajet, **réinitialisez `notified.json` à `{}`** : ses clés ne contiennent pas le trajet, donc les anciennes entrées seraient signalées à tort comme « ne correspond plus ».
 
+## Tests
+
+```bash
+python3 -m unittest discover -s tests -v
+```
+
+Les tests de non-régression couvrent la liste blanche des liens d'achat, la gestion des prix toutes taxes comprises et la logique « ne correspond plus ». La CI les exécute avant chaque passage du moniteur.
+
 ## Dépannage
 
 - **Toutes les dates sont « non interrogées »** : regardez dans le journal Actions les lignes commençant par `flyai`. Causes fréquentes : `FLYAI_API_KEY` invalide ou expirée, code non reconnu par l'API, limitation de débit Fliggy (403).
