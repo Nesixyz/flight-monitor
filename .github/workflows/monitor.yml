@@ -110,7 +110,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          for f in notified.json push_history.json flyai_sample.json state; do
+          for f in notified.json push_history.json flyai_sample.json last_run.json state; do
             git add "$f" 2>/dev/null || true
           done
           if git diff --cached --quiet; then

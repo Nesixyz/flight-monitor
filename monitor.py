@@ -169,6 +169,7 @@ def load_config():
 
     # 往返总价上限（0/缺省 = 不限制）；仅往返模式使用
     cfg["max_round_trip_price"] = float(cfg.get("max_round_trip_price") or 0)
+    cfg["api_max_price"] = float(cfg.get("api_max_price") or 0)
     # 只有存在满足全部条件的往返组合时才推送微信（看板始终更新）
     cfg["notify_only_when_match"] = bool(cfg.get("notify_only_when_match", False))
     bag_cfg = cfg.get("baggage", {}) or {}
@@ -1311,6 +1312,14 @@ def generate_html(all_flights, stats, gone, cfg, blocked_dates):
         if cfg["max_transfers"] == 0:
             notes = [n for n in notes if not n.startswith("单程中转")] + ["仅直飞"]
         limit_note = "；条件：" + "，".join(notes)
+        sm = cfg.get("_seen_min") or {}
+        if sm:
+            parts = [f"{DIRECTIONS[k]} ¥{v['price']:.0f}（{v['date']}）" for k, v in sm.items()]
+            tot = sum(v["price"] for v in sm.values()) if len(sm) == 2 else None
+            limit_note += ("<br>📉 本次扫描到的最低经济舱票面价（未计税、不受价格上限限制）：" + "，".join(parts)
+                           + (f"，合计约 ¥{tot:.0f}" if tot else ""))
+        else:
+            limit_note += "<br>📉 本次扫描没有返回任何满足中转条件的经济舱航班"
         recommend_html = f"""<div class="recommend">
 <h2>🧳 最低价往返组合（停留 {cfg['min_nights']}~{cfg['max_nights']} 晚）</h2>
 <p class="muted">总价 = 去程 + 回程 单程含税价之和，每个日期取最低价航班{limit_note}</p>
@@ -1461,7 +1470,7 @@ def main():
 
     # 飞猪 API 忽略 --seat-class-name，每个日期只查一次，用较高阈值预筛，
     # 再按 seatClassName 实际归类后用对应阈值过滤
-    api_max_price = max(cfg["business_max_price"], cfg["economy_max_price"])
+    api_max_price = cfg.get("api_max_price") or max(cfg["business_max_price"], cfg["economy_max_price"])
     category_max_price = {
         "business": cfg["business_max_price"],
         "economy": cfg["economy_max_price"],
@@ -1475,6 +1484,7 @@ def main():
     blocked = False
     unqueried = set()          # "方向|日期"：本轮未成功查询（风控跳过/接口失败）
     successful_queries = set() # "方向|日期"：本轮成功查询
+    seen_min = {}              # direction -> cheapest economy fare seen (face price, before the price caps)
     raw_samples = {}           # direction -> first raw API item (diagnostics: which fields exist)
     unqueried_labels = []
     skip_parse = skip_transfer = skip_price = 0
@@ -1509,6 +1519,12 @@ def main():
             if not f:
                 skip_parse += 1
                 continue
+            if f["seat_category"] == "economy" and f["transfer_count"] <= cfg["max_transfers"]:
+                cur = seen_min.get(direction)
+                if cur is None or f["base_price"] < cur["price"]:
+                    seen_min[direction] = {"price": f["base_price"], "date": f["dep_date"],
+                                           "flight": f["flight_numbers"], "baggage": baggage_status(
+                                               f, cfg["baggage"]["no_checked_bag_airlines"])}
             if f["transfer_count"] > cfg["max_transfers"]:
                 skip_transfer += 1
                 continue
@@ -1558,6 +1574,17 @@ def main():
     log.info("变化: 新增%d 降价%d 涨价%d 不变%d 不再符合%d",
              stats["new"], stats["cheaper"], stats["higher"], stats["unchanged"], len(gone))
 
+    if seen_min:
+        log.info("当前最低经济舱票面价（不受价格上限限制）: %s",
+                 {DIRECTIONS[k]: v for k, v in seen_min.items()})
+    cfg["_seen_min"] = seen_min
+    try:
+        _atomic_write(STATE_DIR / "last_run.json", json.dumps({
+            "time": datetime.now().strftime("%Y-%m-%d %H:%M:%S"), "queries": query_count,
+            "api_failures": api_fail_total, "unqueried_dates": len(unqueried),
+            "matching_legs": len(all_flights), "cheapest_economy_seen": seen_min}, ensure_ascii=False, indent=2))
+    except Exception as e:
+        log.warning("写入 last_run.json 失败: %s", e)
     generate_html(all_flights, stats, gone, cfg, unqueried_labels)
 
     push_history = load_push_history()
