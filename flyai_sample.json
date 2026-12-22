@@ -1,0 +1,92 @@
+{
+  "outbound": {
+    "journeys": [
+      {
+        "journeyType": "直达",
+        "segments": [
+          {
+            "arrCityAbroad": false,
+            "arrCityCode": "SHA",
+            "arrCityName": "上海",
+            "arrDateTime": "2026-12-25 06:55:00",
+            "arrStationCode": "PVG",
+            "arrStationName": "浦东国际机场",
+            "arrStationShortName": "浦东",
+            "arrTerm": "T1",
+            "arrWeekAbbrName": "周五",
+            "depCityAbroad": true,
+            "depCityCode": "PAR",
+            "depCityName": "巴黎",
+            "depDateTime": "2026-12-24 12:25:00",
+            "depStationCode": "CDG",
+            "depStationName": "戴高乐机场",
+            "depStationShortName": "戴高乐",
+            "depTerm": "T2E",
+            "depWeekAbbrName": "周四",
+            "duration": "690",
+            "marketingTransportName": "东航",
+            "marketingTransportNo": "MU554",
+            "miles": "",
+            "quantity": "2",
+            "seatClassName": "经济舱",
+            "stopInfos": null,
+            "transportType": "飞机"
+          }
+        ],
+        "totalDuration": "690",
+        "transferDuration": ""
+      }
+    ],
+    "jumpUrl": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F2gTZsE",
+    "tags": [
+      "耗时最短"
+    ],
+    "ticketPrice": "9700.00",
+    "totalDuration": "690"
+  },
+  "return": {
+    "journeys": [
+      {
+        "journeyType": "直达",
+        "segments": [
+          {
+            "arrCityAbroad": true,
+            "arrCityCode": "PAR",
+            "arrCityName": "巴黎",
+            "arrDateTime": "2027-01-02 18:05:00",
+            "arrStationCode": "CDG",
+            "arrStationName": "戴高乐机场",
+            "arrStationShortName": "戴高乐",
+            "arrTerm": "T2E",
+            "arrWeekAbbrName": "周六",
+            "depCityAbroad": false,
+            "depCityCode": "SHA",
+            "depCityName": "上海",
+            "depDateTime": "2027-01-02 12:35:00",
+            "depStationCode": "PVG",
+            "depStationName": "浦东国际机场",
+            "depStationShortName": "浦东",
+            "depTerm": "T1",
+            "depWeekAbbrName": "周六",
+            "duration": "750",
+            "marketingTransportName": "东航",
+            "marketingTransportNo": "MU569",
+            "miles": "",
+            "quantity": "9",
+            "seatClassName": "经济舱",
+            "stopInfos": null,
+            "transportType": "飞机"
+          }
+        ],
+        "totalDuration": "750",
+        "transferDuration": ""
+      }
+    ],
+    "jumpUrl": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F1eXmUJ",
+    "tags": [
+      "耗时最短"
+    ],
+    "ticketPrice": "5879.00",
+    "totalDuration": "750"
+  }
+}
