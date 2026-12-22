@@ -375,6 +375,15 @@ def get_flyai_cmd():
 
 # ---------------- flyai 查询 ----------------
 
+API_NOTES = []   # (date, status, message, systemMessage) for empty/non-zero API answers; goes into last_run.json
+
+
+def _note_api(dep_date, status, message, system_msg):
+    if len(API_NOTES) < 6:
+        API_NOTES.append({"date": dep_date, "status": status, "message": str(message)[:200],
+                          "systemMessage": str(system_msg)[:200]})
+
+
 def _call_flyai_once(cmd, env, timeout, dep_date):
     """执行一次 flyai CLI 调用，返回 (itemList, blocked, api_failed, log_info)"""
     try:
@@ -408,6 +417,8 @@ def _call_flyai_once(cmd, env, timeout, dep_date):
         status = str(data.get("status", ""))
         message = data.get("message", "") or ""
         system_msg = data.get("systemMessage", "") or ""
+        if status != "0" or not (data.get("data", {}) or {}).get("itemList"):
+            _note_api(dep_date, status, message, system_msg)
         if status != "0":
             empty_indicators = ["结果为空", "无数据", "无符合", "暂无"]
             if any(s in message for s in empty_indicators):
@@ -1582,7 +1593,8 @@ def main():
         _atomic_write(STATE_DIR / "last_run.json", json.dumps({
             "time": datetime.now().strftime("%Y-%m-%d %H:%M:%S"), "queries": query_count,
             "api_failures": api_fail_total, "unqueried_dates": len(unqueried),
-            "matching_legs": len(all_flights), "cheapest_economy_seen": seen_min}, ensure_ascii=False, indent=2))
+            "matching_legs": len(all_flights), "cheapest_economy_seen": seen_min,
+            "api_notes": API_NOTES}, ensure_ascii=False, indent=2))
     except Exception as e:
         log.warning("写入 last_run.json 失败: %s", e)
     generate_html(all_flights, stats, gone, cfg, unqueried_labels)
