@@ -1,14 +1,14 @@
 {
-  "time": "2026-12-22 23:14:47",
+  "time": "2026-12-23 01:29:55",
   "queries": 20,
-  "api_failures": 0,
-  "unqueried_dates": 0,
-  "matching_legs": 138,
+  "api_failures": 5,
+  "unqueried_dates": 5,
+  "matching_legs": 46,
   "cheapest_economy_seen": {
     "return": {
-      "price": 3629.0,
-      "date": "2027-01-07",
-      "flight": "长荣航空BR721 > 长荣航空BR087",
+      "price": 2742.0,
+      "date": "2027-01-08",
+      "flight": "阿提哈德EY867 > 阿提哈德EY033",
       "baggage": "likely"
     },
     "outbound": {
@@ -22,25 +22,31 @@
     {
       "date": "2026-12-23",
       "status": "1",
-      "message": "机票：本次查询范围内暂无票源。已下发筛选条件（价格上限6000元），可能影响结果",
+      "message": "机票：已查询的候选均超出指定价格上限",
+      "systemMessage": ""
+    },
+    {
+      "date": "2026-12-24",
+      "status": "1",
+      "message": "机票：已查询的候选均超出指定价格上限",
       "systemMessage": ""
     },
     {
       "date": "2026-12-25",
       "status": "1",
-      "message": "机票：本次查询范围内暂无票源。已下发筛选条件（价格上限6000元），可能影响结果",
+      "message": "机票：已查询的候选均超出指定价格上限",
       "systemMessage": ""
     },
     {
-      "date": "2026-12-28",
+      "date": "2026-12-26",
       "status": "1",
-      "message": "机票：本次查询范围内暂无票源。已下发筛选条件（价格上限6000元），可能影响结果",
+      "message": "机票：已查询的候选均超出指定价格上限",
       "systemMessage": ""
     },
     {
-      "date": "2027-01-01",
+      "date": "2026-12-27",
       "status": "1",
-      "message": "机票：本次查询范围内暂无票源。已下发筛选条件（价格上限6000元），可能影响结果",
+      "message": "机票：已查询的候选均超出指定价格上限",
       "systemMessage": ""
     }
   ]
