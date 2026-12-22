@@ -93,6 +93,14 @@ MANUAL_RUN=1 python3 monitor.py      # Python 3.9+，仅标准库
 
 **换航线时请把 `notified.json` 重置为 `{}`**：它的 key 不含航线信息，旧记录会被误报为"不再符合条件"。
 
+## 测试
+
+```bash
+python3 -m unittest discover -s tests -v
+```
+
+回归测试覆盖购票链接域名白名单、含税价处理和"不再符合条件"的判定逻辑。CI 每次运行监控前都会先跑一遍。
+
 ## 常见问题
 
 - **所有日期都显示"未查询"**：看 Actions 日志里以 `flyai` 开头的行。常见原因：`FLYAI_API_KEY` 失效、三字码不被识别、触发飞猪风控（403）。
