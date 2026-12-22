@@ -1,12 +1,15 @@
+# Local configuration with real keys (CI copies config.example.json instead)
 config.json
+# Local log
 monitor.log
+# Installed by `npm install`
 node_modules/
-package-lock.json
+# macOS
 .DS_Store
 desktop-tutorial/
-# 看板为运行时生成物，Pages 部署用 artifact 上传，不需要进仓库
+# Generated at runtime; deployed to GitHub Pages as an artifact, not committed
 dashboard.html
 public/
-# Python 缓存
+# Python cache
 __pycache__/
 *.pyc
