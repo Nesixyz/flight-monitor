@@ -471,15 +471,35 @@ def _extract_jump_url(url):
     return url
 
 
+TRUSTED_BOOKING_DOMAINS = ("feizhu.com", "fliggy.com", "taobao.com", "tb.cn", "alitrip.com")
+
+
+def _is_trusted_booking_url(parsed):
+    """Only HTTPS, default port, no credentials, and a Fliggy/Taobao host (or subdomain)."""
+    host = (parsed.hostname or "").lower().rstrip(".")
+    try:
+        port = parsed.port
+    except ValueError:
+        return False
+    return (parsed.scheme == "https" and not parsed.username and not parsed.password
+            and port in (None, 443)
+            and any(host == d or host.endswith("." + d) for d in TRUSTED_BOOKING_DOMAINS))
+
+
 def _fetch_total_price(jump_url):
     """从飞猪购票短链接 302 跳转的 Location 中提取含税总价 flp(xxx)，失败返回 None"""
     if not jump_url:
         return None
     try:
         import http.client as http_client
-        parsed = urllib.parse.urlparse(jump_url)
-        conn = http_client.HTTPSConnection(parsed.hostname, timeout=10)
-        conn.request("GET", parsed.path + "?" + parsed.query, headers={
+        parsed = urllib.parse.urlsplit(jump_url)
+        # The booking URL comes from an external API: never fetch arbitrary hosts.
+        if not _is_trusted_booking_url(parsed):
+            log.warning("拒绝非可信购票 URL host=%s", parsed.hostname)
+            return None
+        host = (parsed.hostname or "").lower().rstrip(".")
+        conn = http_client.HTTPSConnection(host, timeout=10)
+        conn.request("GET", parsed.path + ("?" + parsed.query if parsed.query else ""), headers={
             "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36",
             "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
             "Accept-Language": "zh-CN,zh;q=0.9",
@@ -790,15 +810,18 @@ def save_notified(notified):
         log.warning("save_notified 失败: %s", e)
 
 
-def diff_flights(current_flights, notified, unqueried=None):
+def diff_flights(current_flights, notified, unqueried=None, successful_queries=None):
     """对比本次结果与上次记录，给每个航班打变化标签
     返回 (带标签的航班列表, 变化统计dict, 消失航班列表)
     unqueried: 本次未成功查询的 "方向|日期" 集合（风控跳过 + 接口失败/超时），
     这些日期下的历史记录不参与消失判断。
+    successful_queries: 本次成功查询的 "方向|日期" 集合；传入后，只有成功查询过的日期才会判定消失
+    （已过去/未安排查询的日期不会累加 miss_count）。
     消失判定：连续 2 次运行都未出现（miss_count >= 2）才加入 gone"""
     stats = {"new": 0, "cheaper": 0, "higher": 0, "unchanged": 0}
     gone = []
     unqueried_set = set(unqueried or [])
+    successful_set = set(successful_queries) if successful_queries is not None else None
 
     current_keys = set()
     for f in current_flights:
@@ -827,7 +850,8 @@ def diff_flights(current_flights, notified, unqueried=None):
             continue
         prev_dep_date = prev.get("dep_date", "")
         prev_dir = prev.get("direction", "outbound")
-        if f"{prev_dir}|{prev_dep_date}" in unqueried_set:
+        query_key = f"{prev_dir}|{prev_dep_date}"
+        if query_key in unqueried_set or (successful_set is not None and query_key not in successful_set):
             continue
         miss_count = prev.get("miss_count", 0) + 1
         prev["miss_count"] = miss_count
@@ -1352,6 +1376,7 @@ def main():
     api_fail_total = 0
     blocked = False
     unqueried = set()          # "方向|日期"：本轮未成功查询（风控跳过/接口失败）
+    successful_queries = set() # "方向|日期"：本轮成功查询
     unqueried_labels = []
     skip_parse = skip_transfer = skip_price = 0
 
@@ -1377,6 +1402,7 @@ def main():
                 continue
         else:
             fail_count = 0
+            successful_queries.add(tag)
         for item in items:
             f = parse_flight(item, direction)
             if not f:
@@ -1413,7 +1439,8 @@ def main():
 
     notified = load_notified()
     now_str = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-    all_flights, stats, gone = diff_flights(all_flights, notified, unqueried)
+    all_flights, stats, gone = diff_flights(
+        all_flights, notified, unqueried, successful_queries=successful_queries)
     log.info("变化: 新增%d 降价%d 涨价%d 不变%d 不再符合%d",
              stats["new"], stats["cheaper"], stats["higher"], stats["unchanged"], len(gone))
 
