@@ -1,0 +1,65 @@
+[
+  {
+    "origin": "PAR",
+    "destination": "YMQ",
+    "max_price": null,
+    "date": "2027-03-28",
+    "status": 1,
+    "message": "机票：本次查询范围内暂无票源",
+    "items": 0
+  },
+  {
+    "origin": "PAR",
+    "destination": "YUL",
+    "max_price": null,
+    "date": "2027-03-28",
+    "status": 1,
+    "message": "机票：本次查询范围内暂无票源。已下发筛选条件（到达机场YUL），可能影响结果",
+    "items": 0
+  },
+  {
+    "origin": "CDG",
+    "destination": "YUL",
+    "max_price": null,
+    "date": "2027-03-28",
+    "status": 1,
+    "message": "机票：本次查询范围内暂无票源。不同请求分别下发了筛选条件「出发机场CDG、到达机场YUL」、「到达机场YUL」，可能影响结果",
+    "items": 0
+  },
+  {
+    "origin": "巴黎",
+    "destination": "蒙特利尔",
+    "max_price": null,
+    "date": "2027-03-28",
+    "status": 1,
+    "message": "机票：本次查询范围内暂无票源",
+    "items": 0
+  },
+  {
+    "origin": "Paris",
+    "destination": "Montreal",
+    "max_price": null,
+    "date": "2027-03-28",
+    "status": 1,
+    "message": "机票：本次查询范围内暂无票源",
+    "items": 0
+  },
+  {
+    "origin": "PAR",
+    "destination": "YMQ",
+    "max_price": "30000",
+    "date": "2027-03-28",
+    "status": 1,
+    "message": "机票：本次查询范围内暂无票源。已下发筛选条件（价格上限30000元），可能影响结果",
+    "items": 0
+  },
+  {
+    "origin": "PAR",
+    "destination": "SHA",
+    "max_price": null,
+    "date": "2027-03-28",
+    "status": 1,
+    "message": "机票：本次查询范围内暂无票源",
+    "items": 0
+  }
+]
