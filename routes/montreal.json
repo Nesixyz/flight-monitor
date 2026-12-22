@@ -1,0 +1,39 @@
+{
+  "_comment": "Paris <-> Montreal round trip, direct flights only. State lives in state/montreal/, dashboard is published as montreal.html. Stay = return departure date minus outbound arrival date.",
+  "origin": "PAR",
+  "destination": "YMQ",
+  "origin_name": "巴黎",
+  "destination_name": "蒙特利尔",
+  "date_start": "2027-03-27",
+  "date_end": "2027-03-31",
+  "return_date_start": "2027-05-29",
+  "return_date_end": "2027-05-31",
+  "min_nights": 55,
+  "max_nights": 66,
+  "business_max_price": 5000,
+  "economy_max_price": 5000,
+  "max_transfers": 0,
+  "max_round_trip_price": 5000,
+  "notify_only_when_match": true,
+  "baggage": {
+    "require_checked_return": true,
+    "require_checked_outbound": true,
+    "prefer_checked_outbound": true
+  },
+  "serverchan_key": "",
+  "flyai_api_key": "",
+  "query_interval_sec": 12,
+  "query_timeout_sec": 30,
+  "schedule": {
+    "phase1_end": "2027-01-31",
+    "phase2_end": "2027-02-28",
+    "monitor_end": "2027-03-26"
+  },
+  "push": { "urgent_drop_pct": 5, "urgent_drop_abs": 500 },
+  "recommend": {
+    "business_max_price": 5000,
+    "economy_max_price": 5000,
+    "date_start": "2027-03-27",
+    "date_end": "2027-05-31"
+  }
+}

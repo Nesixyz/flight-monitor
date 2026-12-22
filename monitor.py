@@ -44,10 +44,17 @@ from datetime import datetime, timedelta
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent
-CONFIG_PATH = BASE_DIR / "config.json"
-NOTIFIED_PATH = BASE_DIR / "notified.json"
-PUSH_HISTORY_PATH = BASE_DIR / "push_history.json"
-DASHBOARD_PATH = BASE_DIR / "dashboard.html"
+# Multi-route support: one process run = one route. Select the route with env vars:
+#   MONITOR_CONFIG  config file (default config.json)
+#   STATE_DIR       directory for notified.json / push_history.json / flyai_sample.json (default: repo root)
+#   DASHBOARD_FILE  dashboard output file name (default dashboard.html)
+CONFIG_PATH = BASE_DIR / os.environ.get("MONITOR_CONFIG", "config.json")
+STATE_DIR = BASE_DIR / os.environ.get("STATE_DIR", ".")
+STATE_DIR.mkdir(parents=True, exist_ok=True)
+NOTIFIED_PATH = STATE_DIR / "notified.json"
+PUSH_HISTORY_PATH = STATE_DIR / "push_history.json"
+SAMPLE_PATH = STATE_DIR / "flyai_sample.json"
+DASHBOARD_PATH = BASE_DIR / os.environ.get("DASHBOARD_FILE", "dashboard.html")
 LOG_PATH = BASE_DIR / "monitor.log"
 
 DIRECTIONS = {"outbound": "去程", "return": "回程"}
@@ -167,6 +174,7 @@ def load_config():
     bag_cfg = cfg.get("baggage", {}) or {}
     cfg["baggage"] = {
         "require_checked_return": bool(bag_cfg.get("require_checked_return", False)),
+        "require_checked_outbound": bool(bag_cfg.get("require_checked_outbound", False)),
         "prefer_checked_outbound": bool(bag_cfg.get("prefer_checked_outbound", True)),
         "no_checked_bag_airlines": list(bag_cfg.get("no_checked_bag_airlines", DEFAULT_NO_CHECKED_BAG_AIRLINES)),
     }
@@ -285,6 +293,22 @@ def save_push_history(history):
 
 def get_flyai_calls_total(history):
     return int(history.get("_meta", {}).get("flyai_calls_total", 0))
+
+
+def get_flyai_calls_all_routes(history):
+    """Cumulative API calls across ALL routes (the free quota is shared): this route's history plus
+    every other push_history.json in the repo root and in state/*/."""
+    own = PUSH_HISTORY_PATH.resolve()
+    total = get_flyai_calls_total(history)
+    candidates = [BASE_DIR / "push_history.json"] + sorted((BASE_DIR / "state").glob("*/push_history.json"))
+    for p in candidates:
+        try:
+            if p.resolve() == own or not p.exists():
+                continue
+            total += int(json.loads(p.read_text(encoding="utf-8")).get("_meta", {}).get("flyai_calls_total", 0))
+        except Exception:
+            continue
+    return total
 
 
 def add_flyai_calls(history, n):
@@ -785,7 +809,8 @@ def _bag_label(f, cfg):
 
 
 def pair_round_trips(flights, cabin, min_nights, max_nights, top_n=5,
-                     max_total=0, require_ret_bag=False, prefer_out_bag=False, no_bag_airlines=()):
+                     max_total=0, require_ret_bag=False, prefer_out_bag=False, no_bag_airlines=(),
+                     require_out_bag=False):
     """把去程与回程配成往返组合，按总价升序返回前 top_n 个。
     每个“到达日”取最便宜的去程、每个“回程出发日”取最便宜的回程；
     停留晚数 = 回程出发日 - 去程到达日（均为当地日期，可正确处理跨日到达）。"""
@@ -801,7 +826,8 @@ def pair_round_trips(flights, cabin, min_nights, max_nights, top_n=5,
             continue
         if len(d) != 10:
             continue
-        if (require_ret_bag and f.get("direction") == "return"
+        if (((require_ret_bag and f.get("direction") == "return")
+                or (require_out_bag and f.get("direction") == "outbound"))
                 and baggage_status(f, no_bag_airlines) == "none"):
             continue
         if d not in bucket or f["price"] < bucket[d]["price"]:
@@ -833,6 +859,7 @@ def best_pairs(cfg, flights):
             flights, cabin, cfg["min_nights"], cfg["max_nights"], n,
             max_total=cfg.get("max_round_trip_price", 0),
             require_ret_bag=cfg["baggage"]["require_checked_return"],
+            require_out_bag=cfg["baggage"]["require_checked_outbound"],
             prefer_out_bag=cfg["baggage"]["prefer_checked_outbound"],
             no_bag_airlines=cfg["baggage"]["no_checked_bag_airlines"])
         for cabin, n in (("economy", 5), ("business", 3))
@@ -1277,8 +1304,12 @@ def generate_html(all_flights, stats, gone, cfg, blocked_dates):
         if cfg.get("max_round_trip_price"):
             notes.append(f"往返总价 ≤ ¥{cfg['max_round_trip_price']:.0f}")
         notes.append(f"单程中转 ≤ {cfg['max_transfers']} 次")
-        if cfg["baggage"]["require_checked_return"]:
+        if cfg["baggage"]["require_checked_return"] and cfg["baggage"]["require_checked_outbound"]:
+            notes.append("去程/回程均需含托运行李（按航司估算，购票前请在购票页确认）")
+        elif cfg["baggage"]["require_checked_return"]:
             notes.append("回程需含托运行李（按航司估算，购票前请在购票页确认）")
+        if cfg["max_transfers"] == 0:
+            notes = [n for n in notes if not n.startswith("单程中转")] + ["仅直飞"]
         limit_note = "；条件：" + "，".join(notes)
         recommend_html = f"""<div class="recommend">
 <h2>🧳 最低价往返组合（停留 {cfg['min_nights']}~{cfg['max_nights']} 晚）</h2>
@@ -1506,7 +1537,7 @@ def main():
                 qs = urllib.parse.parse_qs(urllib.parse.urlparse(loc).query) if loc else {}
                 sample[dr] = {"item": it, "location": loc,
                               "location_params": {k: v[0][:300] for k, v in qs.items()}}
-            _atomic_write(BASE_DIR / "flyai_sample.json",
+            _atomic_write(SAMPLE_PATH,
                           json.dumps(sample, ensure_ascii=False, indent=2))
         except Exception as e:  # diagnostics only, never fail the run
             log.warning("写入 flyai_sample.json 失败: %s", e)
@@ -1533,7 +1564,7 @@ def main():
     pushed = False
 
     add_flyai_calls(push_history, query_count)
-    total_calls = get_flyai_calls_total(push_history)
+    total_calls = get_flyai_calls_all_routes(push_history)
     flyai_warn_line = None
     if total_calls >= FLYAI_WARN_THRESHOLD:
         pct = total_calls / 5000 * 100

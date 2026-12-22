@@ -134,3 +134,10 @@ class RoundTripFilterTests(unittest.TestCase):
         res = self.pairs(fl)
         self.assertEqual(len(res), 1)
         self.assertEqual(res[0]["ret"]["airlines"], ["国航"])
+
+
+class OutboundBaggageTests(RoundTripFilterTests):
+    def test_outbound_bag_required_when_configured(self):
+        fl = [self.leg("outbound", 2000, "酷航", "2026-12-24"), self.leg("return", 2000, "国航", "2027-01-05")]
+        self.assertEqual(self.pairs(fl, require_out_bag=True), [])
+        self.assertEqual(len(self.pairs(fl, require_out_bag=False)), 1)
