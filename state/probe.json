@@ -1,63 +1,60 @@
 [
   {
-    "origin": "PAR",
-    "destination": "YMQ",
-    "max_price": null,
-    "date": "2027-02-15",
-    "status": 1,
-    "message": "机票：本次查询范围内暂无票源",
-    "items": 0
-  },
-  {
-    "origin": "PAR",
-    "destination": "YUL",
-    "max_price": null,
-    "date": "2027-02-15",
-    "status": 1,
-    "message": "机票：本次查询范围内暂无票源。已下发筛选条件（到达机场YUL），可能影响结果",
-    "items": 0
-  },
-  {
-    "origin": "CDG",
-    "destination": "YUL",
-    "max_price": null,
-    "date": "2027-02-15",
-    "status": 1,
-    "message": "机票：本次查询范围内暂无票源。不同请求分别下发了筛选条件「出发机场CDG、到达机场YUL」、「到达机场YUL」，可能影响结果",
-    "items": 0
-  },
-  {
-    "origin": "巴黎",
-    "destination": "蒙特利尔",
-    "max_price": null,
-    "date": "2027-02-15",
+    "probe": "RT PAR>YUL 3/29-5/31 (app dates)",
     "raw_stdout": "",
     "stderr": "MCP HTTP 451: \nBody: {\"jsonrpc\":\"2.0\",\"id\":\"1\",\"error\":{\"code\":-32603,\"message\":\"Abnormal access behavior detected by risk control\"}}\n",
     "rc": 1
   },
   {
-    "origin": "Paris",
-    "destination": "Montreal",
-    "max_price": null,
-    "date": "2027-02-15",
+    "probe": "RT CDG>YUL 3/29-5/31",
     "raw_stdout": "",
     "stderr": "MCP HTTP 451: \nBody: {\"jsonrpc\":\"2.0\",\"id\":\"1\",\"error\":{\"code\":-32603,\"message\":\"Abnormal access behavior detected by risk control\"}}\n",
     "rc": 1
   },
   {
-    "origin": "PAR",
-    "destination": "YMQ",
-    "max_price": "30000",
-    "date": "2027-02-15",
+    "probe": "RT PAR>YMQ 3/29-5/31",
     "raw_stdout": "",
     "stderr": "MCP HTTP 451: \nBody: {\"jsonrpc\":\"2.0\",\"id\":\"1\",\"error\":{\"code\":-32603,\"message\":\"Abnormal access behavior detected by risk control\"}}\n",
     "rc": 1
   },
   {
-    "origin": "PAR",
-    "destination": "SHA",
-    "max_price": null,
-    "date": "2027-02-15",
+    "probe": "OW PAR>YUL 3/29",
+    "raw_stdout": "",
+    "stderr": "MCP HTTP 451: \nBody: {\"jsonrpc\":\"2.0\",\"id\":\"1\",\"error\":{\"code\":-32603,\"message\":\"Abnormal access behavior detected by risk control\"}}\n",
+    "rc": 1
+  },
+  {
+    "probe": "OW PAR>YUL 3/29 direct",
+    "raw_stdout": "",
+    "stderr": "MCP HTTP 451: \nBody: {\"jsonrpc\":\"2.0\",\"id\":\"1\",\"error\":{\"code\":-32603,\"message\":\"Abnormal access behavior detected by risk control\"}}\n",
+    "rc": 1
+  },
+  {
+    "probe": "OW PAR>YUL 2027-01-20",
+    "raw_stdout": "",
+    "stderr": "MCP HTTP 451: \nBody: {\"jsonrpc\":\"2.0\",\"id\":\"1\",\"error\":{\"code\":-32603,\"message\":\"Abnormal access behavior detected by risk control\"}}\n",
+    "rc": 1
+  },
+  {
+    "probe": "OW PAR>YUL 2027-02-20",
+    "raw_stdout": "",
+    "stderr": "MCP HTTP 451: \nBody: {\"jsonrpc\":\"2.0\",\"id\":\"1\",\"error\":{\"code\":-32603,\"message\":\"Abnormal access behavior detected by risk control\"}}\n",
+    "rc": 1
+  },
+  {
+    "probe": "RANGE PAR>YUL 3/27-3/31",
+    "raw_stdout": "",
+    "stderr": "MCP HTTP 451: \nBody: {\"jsonrpc\":\"2.0\",\"id\":\"1\",\"error\":{\"code\":-32603,\"message\":\"Abnormal access behavior detected by risk control\"}}\n",
+    "rc": 1
+  },
+  {
+    "probe": "CONTROL OW PAR>SHA 3/29",
+    "raw_stdout": "",
+    "stderr": "MCP HTTP 451: \nBody: {\"jsonrpc\":\"2.0\",\"id\":\"1\",\"error\":{\"code\":-32603,\"message\":\"Abnormal access behavior detected by risk control\"}}\n",
+    "rc": 1
+  },
+  {
+    "probe": "CONTROL OW PAR>SHA 2027-01-20",
     "raw_stdout": "",
     "stderr": "MCP HTTP 451: \nBody: {\"jsonrpc\":\"2.0\",\"id\":\"1\",\"error\":{\"code\":-32603,\"message\":\"Abnormal access behavior detected by risk control\"}}\n",
     "rc": 1
