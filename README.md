@@ -39,6 +39,9 @@ Copy `config.example.json` to `config.json` for local runs. **In GitHub Actions 
   "business_max_price": 20000,  // price caps, tax included, in CNY
   "economy_max_price": 10000,
   "max_transfers": 1,           // 0 = direct only
+  "max_round_trip_price": 5000, // optional: cap on outbound + return total (0 = no cap)
+  "notify_only_when_match": true, // only push WeChat when a pair meets ALL conditions (dashboard always updates)
+  "baggage": { "require_checked_return": true, "prefer_checked_outbound": true },
   "serverchan_key": "",         // prefer env var SERVERCHAN_KEY
   "flyai_api_key": "",          // prefer env var FLYAI_API_KEY
   "query_interval_sec": 12,     // keep >= 10
@@ -51,6 +54,8 @@ Copy `config.example.json` to `config.json` for local runs. **In GitHub Actions 
 ```
 
 Leave out `return_date_*` for a one-way search. Use city codes (`PAR`, `SHA`, `TPE`) rather than city names; airport codes (`CDG`, `PVG`) query a single airport.
+
+**Baggage filter.** Fliggy's search API does not return baggage allowance, so the filter is an *estimate by airline*: carriers listed in `baggage.no_checked_bag_airlines` (low-cost carriers such as Scoot, AirAsia, French bee, Spring, Tigerair, Jetstar by default; override the list in the config) are treated as "no free checked bag", all others as "usually includes a checked bag". With `require_checked_return`, the return leg must not be a no-bag carrier; the outbound leg may be, but pairs with a likely checked bag rank first on equal price. Always confirm the allowance on the booking page before paying.
 
 ## Schedule phases (Beijing time)
 

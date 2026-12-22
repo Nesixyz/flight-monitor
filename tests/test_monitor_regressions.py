@@ -94,3 +94,43 @@ class DiffTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class RoundTripFilterTests(unittest.TestCase):
+    NOBAG = monitor.DEFAULT_NO_CHECKED_BAG_AIRLINES
+
+    def leg(self, direction, price, airline, date, arr=None, dep=None):
+        return {"direction": direction, "price": price, "seat_category": "economy",
+                "airlines": [airline], "dep_date": date,
+                "arr_time": arr or date + " 20:00:00", "dep_time": dep or date + " 10:00:00"}
+
+    def pairs(self, flights, **kw):
+        args = dict(min_nights=8, max_nights=17, max_total=5000, require_ret_bag=True,
+                    prefer_out_bag=True, no_bag_airlines=self.NOBAG)
+        args.update(kw)
+        return monitor.pair_round_trips(flights, "economy", **args)
+
+    def test_total_price_cap(self):
+        fl = [self.leg("outbound", 2600, "法航", "2026-12-24"), self.leg("return", 2600, "国航", "2027-01-05")]
+        self.assertEqual(self.pairs(fl), [])
+        fl[1]["price"] = 2400
+        self.assertEqual(len(self.pairs(fl)), 1)
+
+    def test_return_without_checked_bag_is_excluded(self):
+        fl = [self.leg("outbound", 2000, "法航", "2026-12-24"), self.leg("return", 2000, "酷航", "2027-01-05")]
+        self.assertEqual(self.pairs(fl), [])
+        self.assertEqual(len(self.pairs(fl, require_ret_bag=False)), 1)
+
+    def test_outbound_without_bag_is_allowed_but_ranked_after(self):
+        fl = [self.leg("outbound", 2000, "酷航", "2026-12-24"), self.leg("outbound", 2000, "法航", "2026-12-25"),
+              self.leg("return", 2000, "国航", "2027-01-08")]
+        res = self.pairs(fl)
+        self.assertEqual(len(res), 2)
+        self.assertEqual(res[0]["out"]["airlines"], ["法航"])
+
+    def test_cheaper_bagless_return_does_not_hide_bag_return_same_day(self):
+        fl = [self.leg("outbound", 2000, "法航", "2026-12-24"),
+              self.leg("return", 1500, "亚航", "2027-01-05"), self.leg("return", 2500, "国航", "2027-01-05")]
+        res = self.pairs(fl)
+        self.assertEqual(len(res), 1)
+        self.assertEqual(res[0]["ret"]["airlines"], ["国航"])

@@ -39,6 +39,9 @@ GitHub Actions 定时触发 → `monitor.py` → 逐日期调用 `flyai search-f
   "business_max_price": 20000,  // 含税价格上限（人民币）
   "economy_max_price": 10000,
   "max_transfers": 1,           // 0 = 只看直飞
+  "max_round_trip_price": 5000, // 可选：往返总价（去程+回程）上限，0 = 不限
+  "notify_only_when_match": true, // 仅当存在满足全部条件的往返组合时才推送微信（看板始终更新）
+  "baggage": { "require_checked_return": true, "prefer_checked_outbound": true },
   "serverchan_key": "",         // 建议用环境变量 SERVERCHAN_KEY
   "flyai_api_key": "",          // 建议用环境变量 FLYAI_API_KEY
   "query_interval_sec": 12,     // 建议 ≥ 10
@@ -51,6 +54,8 @@ GitHub Actions 定时触发 → `monitor.py` → 逐日期调用 `flyai search-f
 ```
 
 只查单程就不要填 `return_date_*`。请使用城市三字码（`PAR`、`SHA`、`TPE`），不要用城市名；机场码（`CDG`、`PVG`）只查单个机场。
+
+**行李筛选**：飞猪搜索接口不返回行李额度，所以这是**按航司估算**：`baggage.no_checked_bag_airlines` 里的航司（默认是酷航、亚航、法国蓝色航空、春秋、虎航、捷星等廉航，可在配置里覆盖）视为"无免费托运"，其余视为"通常含托运行李"。开启 `require_checked_return` 后，回程不能是无托运航司；去程可以是，但价格相同时优先含托运的组合。付款前请务必在购票页确认行李额度。
 
 ## 调度阶段（北京时间）
 

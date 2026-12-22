@@ -52,6 +52,13 @@ LOG_PATH = BASE_DIR / "monitor.log"
 
 DIRECTIONS = {"outbound": "去程", "return": "回程"}
 
+# 飞猪 API 不返回行李额度，只能按航司估算：下列廉价航司（航司名为飞猪返回的中文名，子串匹配）
+# 默认不含免费托运行李；其余航司按“通常含托运行李”估算，最终以购票页为准。可在 config 里覆盖。
+DEFAULT_NO_CHECKED_BAG_AIRLINES = [
+    "酷航", "亚洲航空", "亚航", "法国蓝色航空", "春秋", "虎航", "台湾虎航", "捷星", "越捷",
+    "乐桃", "宿务", "狮航", "飞鸟", "tigerair", "scoot", "airasia", "french bee", "jetstar",
+]
+
 
 def _is_manual_run() -> bool:
     """MANUAL_RUN 宽松判断：支持 '1'/'true'/'True'/'yes' 等。"""
@@ -152,6 +159,17 @@ def load_config():
         if cfg["min_nights"] > cfg["max_nights"]:
             log.error("min_nights(%d) 不能大于 max_nights(%d)", cfg["min_nights"], cfg["max_nights"])
             sys.exit(1)
+
+    # 往返总价上限（0/缺省 = 不限制）；仅往返模式使用
+    cfg["max_round_trip_price"] = float(cfg.get("max_round_trip_price") or 0)
+    # 只有存在满足全部条件的往返组合时才推送微信（看板始终更新）
+    cfg["notify_only_when_match"] = bool(cfg.get("notify_only_when_match", False))
+    bag_cfg = cfg.get("baggage", {}) or {}
+    cfg["baggage"] = {
+        "require_checked_return": bool(bag_cfg.get("require_checked_return", False)),
+        "prefer_checked_outbound": bool(bag_cfg.get("prefer_checked_outbound", True)),
+        "no_checked_bag_airlines": list(bag_cfg.get("no_checked_bag_airlines", DEFAULT_NO_CHECKED_BAG_AIRLINES)),
+    }
 
     rec_cfg = cfg.get("recommend", {}) or {}
     cfg["recommend"] = {
@@ -655,6 +673,7 @@ def parse_flight(item, direction="outbound"):
     base_price = float(item.get("ticketPrice", 0) or 0)
     jump_url_short = _extract_jump_url(item.get("jumpUrl", ""))
     seat_category = _classify_seat_category(first.get("seatClassName", ""))
+    airlines = [s_.get("marketingTransportName", "") for s_ in segments]
 
     return {
         "direction": direction,
@@ -663,6 +682,7 @@ def parse_flight(item, direction="outbound"):
         "total_price": base_price,
         "seat_class": first.get("seatClassName", ""),
         "seat_category": seat_category,
+        "airlines": airlines,
         "is_direct": is_direct,
         "transfer_count": transfer_count,
         "flight_numbers": flight_numbers,
@@ -748,7 +768,24 @@ def pick_recommended(flights, recommend_cfg=None):
 
 # ---------------- 往返配对 ----------------
 
-def pair_round_trips(flights, cabin, min_nights, max_nights, top_n=5):
+def baggage_status(f, no_bag_airlines):
+    """估算托运行李：'none' = 含廉价航司（默认无免费托运）；'likely' = 传统航司，通常含托运（需购票页确认）。
+    飞猪搜索接口不返回行李字段，所以这只是按航司的估算。"""
+    names = [a.lower() for a in f.get("airlines", []) if a]
+    for n in names:
+        for kw in no_bag_airlines:
+            if kw and kw.lower() in n:
+                return "none"
+    return "likely"
+
+
+def _bag_label(f, cfg):
+    st = baggage_status(f, cfg["baggage"]["no_checked_bag_airlines"])
+    return "🧳通常含托运(以购票页为准)" if st == "likely" else "⚠️无免费托运"
+
+
+def pair_round_trips(flights, cabin, min_nights, max_nights, top_n=5,
+                     max_total=0, require_ret_bag=False, prefer_out_bag=False, no_bag_airlines=()):
     """把去程与回程配成往返组合，按总价升序返回前 top_n 个。
     每个“到达日”取最便宜的去程、每个“回程出发日”取最便宜的回程；
     停留晚数 = 回程出发日 - 去程到达日（均为当地日期，可正确处理跨日到达）。"""
@@ -764,6 +801,9 @@ def pair_round_trips(flights, cabin, min_nights, max_nights, top_n=5):
             continue
         if len(d) != 10:
             continue
+        if (require_ret_bag and f.get("direction") == "return"
+                and baggage_status(f, no_bag_airlines) == "none"):
+            continue
         if d not in bucket or f["price"] < bucket[d]["price"]:
             bucket[d] = f
     pairs = []
@@ -773,9 +813,14 @@ def pair_round_trips(flights, cabin, min_nights, max_nights, top_n=5):
                 nights = (datetime.strptime(dep_d, "%Y-%m-%d") - datetime.strptime(arr_d, "%Y-%m-%d")).days
             except ValueError:
                 continue
+            total = o["price"] + r["price"]
+            if max_total and total > max_total:
+                continue
             if min_nights <= nights <= max_nights:
-                pairs.append({"out": o, "ret": r, "nights": nights, "total": o["price"] + r["price"]})
-    pairs.sort(key=lambda p: (p["total"], p["nights"]))
+                pairs.append({"out": o, "ret": r, "nights": nights, "total": total})
+    def out_bag_rank(p):
+        return 0 if (not prefer_out_bag or baggage_status(p["out"], no_bag_airlines) == "likely") else 1
+    pairs.sort(key=lambda p: (p["total"], out_bag_rank(p), p["nights"]))
     return pairs[:top_n]
 
 
@@ -784,7 +829,12 @@ def best_pairs(cfg, flights):
     if not cfg.get("round_trip"):
         return {}
     return {
-        cabin: pair_round_trips(flights, cabin, cfg["min_nights"], cfg["max_nights"], n)
+        cabin: pair_round_trips(
+            flights, cabin, cfg["min_nights"], cfg["max_nights"], n,
+            max_total=cfg.get("max_round_trip_price", 0),
+            require_ret_bag=cfg["baggage"]["require_checked_return"],
+            prefer_out_bag=cfg["baggage"]["prefer_checked_outbound"],
+            no_bag_airlines=cfg["baggage"]["no_checked_bag_airlines"])
         for cabin, n in (("economy", 5), ("business", 3))
     }
 
@@ -984,7 +1034,7 @@ def _range_text(cfg):
 def _pair_lines_md(pairs, cabin_label, cfg):
     lines = [f"**{cabin_label}**"]
     if not pairs:
-        lines.append("_暂无满足停留晚数的往返组合（去程或回程无命中）_")
+        lines.append("_暂无满足条件的往返组合（停留晚数/总价上限/回程托运行李）_")
         lines.append("")
         return lines
     for i, p in enumerate(pairs, 1):
@@ -992,7 +1042,7 @@ def _pair_lines_md(pairs, cabin_label, cfg):
         for tag, f in ((DIRECTIONS["outbound"], p["out"]), (DIRECTIONS["return"], p["ret"])):
             lines.append(
                 f"   - {tag} {f['dep_date']} {f['flight_numbers']} {_type_label(f)} "
-                f"¥{f['price']:.0f} · {f['total_duration_str']} · "
+                f"¥{f['price']:.0f} · {f['total_duration_str']} · {_bag_label(f, cfg)} · "
                 f"[购票]({_md_safe_url(_extract_jump_url(f['jump_url']))})"
             )
     lines.append("")
@@ -1204,13 +1254,14 @@ def generate_html(all_flights, stats, gone, cfg, blocked_dates):
     def leg_cell(f):
         url = html.escape(_extract_jump_url(f["jump_url"]))
         return (f"{f['dep_date']} · {html.escape(f['flight_numbers'])}<br>"
-                f"<span class='muted'>{_type_label(f)} · {html.escape(f['total_duration_str'])}</span> "
+                f"<span class='muted'>{_type_label(f)} · {html.escape(f['total_duration_str'])} · "
+                f"{html.escape(_bag_label(f, cfg))}</span> "
                 f"<b class='price'>¥{f['price']:.0f}</b> "
                 f"<a href='{url}' target='_blank'>购票</a>")
 
     def render_pairs(pairs, label):
         if not pairs:
-            return f"<h3>{label}</h3><p class='empty'>暂无满足停留晚数的往返组合</p>"
+            return f"<h3>{label}</h3><p class='empty'>暂无满足条件的往返组合（停留晚数 / 总价上限 / 回程托运行李）</p>"
         rows = "".join(
             f"<tr><td class='price'>¥{p['total']:.0f}</td><td>{p['nights']} 晚</td>"
             f"<td>{leg_cell(p['out'])}</td><td>{leg_cell(p['ret'])}</td></tr>"
@@ -1222,9 +1273,16 @@ def generate_html(all_flights, stats, gone, cfg, blocked_dates):
 
     if rt:
         pairs = best_pairs(cfg, all_flights)
+        notes = []
+        if cfg.get("max_round_trip_price"):
+            notes.append(f"往返总价 ≤ ¥{cfg['max_round_trip_price']:.0f}")
+        notes.append(f"单程中转 ≤ {cfg['max_transfers']} 次")
+        if cfg["baggage"]["require_checked_return"]:
+            notes.append("回程需含托运行李（按航司估算，购票前请在购票页确认）")
+        limit_note = "；条件：" + "，".join(notes)
         recommend_html = f"""<div class="recommend">
 <h2>🧳 最低价往返组合（停留 {cfg['min_nights']}~{cfg['max_nights']} 晚）</h2>
-<p class="muted">总价 = 去程 + 回程 单程含税价之和，每个日期取最低价航班</p>
+<p class="muted">总价 = 去程 + 回程 单程含税价之和，每个日期取最低价航班{limit_note}</p>
 {render_pairs(pairs.get('economy', []), '💺 经济舱 Top5')}
 {render_pairs(pairs.get('business', []), '💼 公务舱 Top3')}
 </div>"""
@@ -1486,6 +1544,12 @@ def main():
         log.warning(flyai_warn_line)
 
     has_content = len(all_flights) > 0 or len(gone) > 0
+    if cfg.get("round_trip") and cfg.get("notify_only_when_match"):
+        match_pairs = best_pairs(cfg, all_flights)
+        has_match = any(match_pairs.get(c) for c in ("economy", "business"))
+        if has_content and not has_match:
+            log.info("没有满足全部条件的往返组合，按配置不推送微信（仅更新看板）")
+        has_content = has_match
     fail_rate = api_fail_total / max(query_count, 1)
     is_api_abnormal = fail_rate >= 0.5 or query_count == 0
 

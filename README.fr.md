@@ -39,6 +39,9 @@ En local, copiez `config.example.json` vers `config.json`. **Dans GitHub Actions
   "business_max_price": 20000,  // plafonds de prix, taxes incluses, en CNY
   "economy_max_price": 10000,
   "max_transfers": 1,           // 0 = vols directs uniquement
+  "max_round_trip_price": 5000, // facultatif : plafond du total aller + retour (0 = sans plafond)
+  "notify_only_when_match": true, // notifier seulement si une combinaison remplit TOUTES les conditions (le tableau de bord est toujours mis à jour)
+  "baggage": { "require_checked_return": true, "prefer_checked_outbound": true },
   "serverchan_key": "",         // de préférence via la variable SERVERCHAN_KEY
   "flyai_api_key": "",          // de préférence via la variable FLYAI_API_KEY
   "query_interval_sec": 12,     // garder >= 10
@@ -51,6 +54,8 @@ En local, copiez `config.example.json` vers `config.json`. **Dans GitHub Actions
 ```
 
 Pour un aller simple, omettez `return_date_*`. Utilisez des codes de ville (`PAR`, `SHA`, `TPE`) plutôt que des noms ; un code d'aéroport (`CDG`, `PVG`) n'interroge qu'un seul aéroport.
+
+**Filtre bagages.** L'API de recherche de Fliggy ne renvoie pas la franchise de bagages : le filtre est donc une *estimation par compagnie*. Les compagnies listées dans `baggage.no_checked_bag_airlines` (par défaut des low-cost : Scoot, AirAsia, French bee, Spring, Tigerair, Jetstar… modifiable) sont considérées sans bagage en soute gratuit, les autres comme « incluant en général un bagage en soute ». Avec `require_checked_return`, le vol retour ne peut pas être sur une compagnie sans bagage ; l'aller le peut, mais à prix égal les combinaisons avec bagage probable passent en premier. Vérifiez toujours la franchise sur la page d'achat avant de payer.
 
 ## Phases du calendrier (heure de Pékin)
 

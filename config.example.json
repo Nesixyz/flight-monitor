@@ -10,9 +10,15 @@
   "return_date_end": "2027-01-10",
   "min_nights": 8,
   "max_nights": 17,
-  "business_max_price": 20000,
-  "economy_max_price": 10000,
+  "business_max_price": 5000,
+  "economy_max_price": 5000,
   "max_transfers": 1,
+  "max_round_trip_price": 5000,
+  "notify_only_when_match": true,
+  "baggage": {
+    "require_checked_return": true,
+    "prefer_checked_outbound": true
+  },
   "serverchan_key": "",
   "flyai_api_key": "",
   "query_interval_sec": 12,
