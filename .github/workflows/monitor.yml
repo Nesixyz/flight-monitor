@@ -22,6 +22,11 @@ on:
         options:
           - 'true'
           - 'false'
+      probe_date:
+        description: 'Diagnostic only: if set (YYYY-MM-DD), run scripts/probe_flyai.py for that date instead of the monitor'
+        required: false
+        default: ''
+        type: string
 
 permissions:
   contents: write
@@ -72,7 +77,15 @@ jobs:
       - name: Run regression tests
         run: python3 -m unittest discover -s tests -v
 
+      - name: Probe flyai (diagnostic)
+        if: github.event.inputs.probe_date != ''
+        env:
+          PROBE_DATE: ${{ github.event.inputs.probe_date }}
+        run: python3 scripts/probe_flyai.py
+        continue-on-error: true
+
       - name: Run monitor
+        if: github.event.inputs.probe_date == ''
         env:
           # Scheduled runs have no input -> '0'; manual run with 'true' -> '1'
           MANUAL_RUN: ${{ github.event.inputs.manual_run == 'true' && '1' || '0' }}
@@ -88,7 +101,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          for f in notified.json push_history.json flyai_sample.json last_run.json; do
+          for f in notified.json push_history.json flyai_sample.json last_run.json state; do
             git add "$f" 2>/dev/null || true
           done
           if git diff --cached --quiet; then
