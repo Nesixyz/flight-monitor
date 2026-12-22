@@ -1,92 +1,220 @@
 {
-  "outbound": {
-    "journeys": [
-      {
-        "journeyType": "直达",
-        "segments": [
-          {
-            "arrCityAbroad": false,
-            "arrCityCode": "SHA",
-            "arrCityName": "上海",
-            "arrDateTime": "2026-12-25 06:55:00",
-            "arrStationCode": "PVG",
-            "arrStationName": "浦东国际机场",
-            "arrStationShortName": "浦东",
-            "arrTerm": "T1",
-            "arrWeekAbbrName": "周五",
-            "depCityAbroad": true,
-            "depCityCode": "PAR",
-            "depCityName": "巴黎",
-            "depDateTime": "2026-12-24 12:25:00",
-            "depStationCode": "CDG",
-            "depStationName": "戴高乐机场",
-            "depStationShortName": "戴高乐",
-            "depTerm": "T2E",
-            "depWeekAbbrName": "周四",
-            "duration": "690",
-            "marketingTransportName": "东航",
-            "marketingTransportNo": "MU554",
-            "miles": "",
-            "quantity": "2",
-            "seatClassName": "经济舱",
-            "stopInfos": null,
-            "transportType": "飞机"
-          }
-        ],
-        "totalDuration": "690",
-        "transferDuration": ""
-      }
-    ],
-    "jumpUrl": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F2gTZsE",
-    "tags": [
-      "耗时最短"
-    ],
-    "ticketPrice": "9700.00",
-    "totalDuration": "690"
-  },
   "return": {
-    "journeys": [
-      {
-        "journeyType": "直达",
-        "segments": [
-          {
-            "arrCityAbroad": true,
-            "arrCityCode": "PAR",
-            "arrCityName": "巴黎",
-            "arrDateTime": "2027-01-02 18:05:00",
-            "arrStationCode": "CDG",
-            "arrStationName": "戴高乐机场",
-            "arrStationShortName": "戴高乐",
-            "arrTerm": "T2E",
-            "arrWeekAbbrName": "周六",
-            "depCityAbroad": false,
-            "depCityCode": "SHA",
-            "depCityName": "上海",
-            "depDateTime": "2027-01-02 12:35:00",
-            "depStationCode": "PVG",
-            "depStationName": "浦东国际机场",
-            "depStationShortName": "浦东",
-            "depTerm": "T1",
-            "depWeekAbbrName": "周六",
-            "duration": "750",
-            "marketingTransportName": "东航",
-            "marketingTransportNo": "MU569",
-            "miles": "",
-            "quantity": "9",
-            "seatClassName": "经济舱",
-            "stopInfos": null,
-            "transportType": "飞机"
-          }
-        ],
-        "totalDuration": "750",
-        "transferDuration": ""
-      }
-    ],
-    "jumpUrl": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F1eXmUJ",
-    "tags": [
-      "耗时最短"
-    ],
-    "ticketPrice": "5879.00",
-    "totalDuration": "750"
+    "item": {
+      "journeys": [
+        {
+          "journeyType": "中转",
+          "segments": [
+            {
+              "arrCityAbroad": true,
+              "arrCityCode": "MIL",
+              "arrCityName": "米兰",
+              "arrDateTime": "2027-01-01 07:15:00",
+              "arrStationCode": "MXP",
+              "arrStationName": "马尔彭萨机场",
+              "arrStationShortName": "马尔彭萨",
+              "arrTerm": "T1",
+              "arrWeekAbbrName": "周五",
+              "depCityAbroad": false,
+              "depCityCode": "SHA",
+              "depCityName": "上海",
+              "depDateTime": "2027-01-01 01:30:00",
+              "depStationCode": "PVG",
+              "depStationName": "浦东国际机场",
+              "depStationShortName": "浦东",
+              "depTerm": "T2",
+              "depWeekAbbrName": "周五",
+              "duration": "765",
+              "marketingTransportName": "国航",
+              "marketingTransportNo": "CA967",
+              "miles": "",
+              "quantity": "9",
+              "seatClassName": "经济舱",
+              "stopInfos": null,
+              "transportType": "飞机"
+            },
+            {
+              "arrCityAbroad": true,
+              "arrCityCode": "PAR",
+              "arrCityName": "巴黎",
+              "arrDateTime": "2027-01-01 11:35:00",
+              "arrStationCode": "ORY",
+              "arrStationName": "奥利机场",
+              "arrStationShortName": "奥利",
+              "arrTerm": "T3",
+              "arrWeekAbbrName": "周五",
+              "depCityAbroad": true,
+              "depCityCode": "MIL",
+              "depCityName": "米兰",
+              "depDateTime": "2027-01-01 10:00:00",
+              "depStationCode": "MXP",
+              "depStationName": "马尔彭萨机场",
+              "depStationShortName": "马尔彭萨",
+              "depTerm": "T1",
+              "depWeekAbbrName": "周五",
+              "duration": "95",
+              "marketingTransportName": "泛航航空",
+              "marketingTransportNo": "TO3941",
+              "miles": "",
+              "quantity": "2",
+              "seatClassName": "经济舱",
+              "stopInfos": null,
+              "transportType": "飞机"
+            }
+          ],
+          "totalDuration": "1025",
+          "transferDuration": "165"
+        }
+      ],
+      "jumpUrl": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F2hRmeG",
+      "tags": [
+        "价格最低",
+        "耗时最短"
+      ],
+      "ticketPrice": "3943.00",
+      "totalDuration": "1025"
+    },
+    "location": "https://outfliggys.m.taobao.com/app/trip/rx-iflight-eco/pages/ota?priceType=total&tripType=1&searchSegments=%5B%7B%22arrAirportCode%22%3A%22ORY%22%2C%22arrCityCode%22%3A%22PAR%22%2C%22depAirportCode%22%3A%22PVG%22%2C%22depCityCode%22%3A%22SHA%22%2C%22depDate%22%3A%222027-01-01%22%7D%5D&selectedSegments=%5B%7B%22arrAirportCode%22%3A%22MXP%22%2C%22arrCityCode%22%3A%22MIL%22%2C%22depAirportCode%22%3A%22PVG%22%2C%22depCityCode%22%3A%22SHA%22%2C%22depDate%22%3A%222027-01-01%2001%3A30%3A00%22%2C%22journeySeq%22%3A1%2C%22marketingFlightNo%22%3A%22CA967%22%7D%2C%7B%22arrAirportCode%22%3A%22ORY%22%2C%22arrCityCode%22%3A%22PAR%22%2C%22depAirportCode%22%3A%22MXP%22%2C%22depCityCode%22%3A%22MIL%22%2C%22depDate%22%3A%222027-01-01%2010%3A00%3A00%22%2C%22journeySeq%22%3A1%2C%22marketingFlightNo%22%3A%22TO3941%22%7D%5D&depCityCode=SHA&arrCityCode=PAR&depCityName=%E4%B8%8A%E6%B5%B7&arrCityName=%E5%B7%B4%E9%BB%8E&leaveDate=2027-01-01&aiAction=jump_url&pcOtaMode=1&pcTripType=0&pcLeaveFlightNo=CA967%2CTO3941&fpt=flap(2252)flp(3943)ai2c(sk.clawhub)&spm=181.45774641.traffic.0&_pc_redirect=true",
+    "location_params": {
+      "priceType": "total",
+      "tripType": "1",
+      "searchSegments": "[{\"arrAirportCode\":\"ORY\",\"arrCityCode\":\"PAR\",\"depAirportCode\":\"PVG\",\"depCityCode\":\"SHA\",\"depDate\":\"2027-01-01\"}]",
+      "selectedSegments": "[{\"arrAirportCode\":\"MXP\",\"arrCityCode\":\"MIL\",\"depAirportCode\":\"PVG\",\"depCityCode\":\"SHA\",\"depDate\":\"2027-01-01 01:30:00\",\"journeySeq\":1,\"marketingFlightNo\":\"CA967\"},{\"arrAirportCode\":\"ORY\",\"arrCityCode\":\"PAR\",\"depAirportCode\":\"MXP\",\"depCityCode\":\"MIL\",\"depDate\":\"2027-01-01 10:00:00\",\"journeySeq\":1,\"m",
+      "depCityCode": "SHA",
+      "arrCityCode": "PAR",
+      "depCityName": "上海",
+      "arrCityName": "巴黎",
+      "leaveDate": "2027-01-01",
+      "aiAction": "jump_url",
+      "pcOtaMode": "1",
+      "pcTripType": "0",
+      "pcLeaveFlightNo": "CA967,TO3941",
+      "fpt": "flap(2252)flp(3943)ai2c(sk.clawhub)",
+      "spm": "181.45774641.traffic.0",
+      "_pc_redirect": "true"
+    }
+  },
+  "outbound": {
+    "item": {
+      "journeys": [
+        {
+          "journeyType": "中转",
+          "segments": [
+            {
+              "arrCityAbroad": true,
+              "arrCityCode": "MIL",
+              "arrCityName": "米兰",
+              "arrDateTime": "2026-12-24 21:00:00",
+              "arrStationCode": "MXP",
+              "arrStationName": "马尔彭萨机场",
+              "arrStationShortName": "马尔彭萨",
+              "arrTerm": "T2",
+              "arrWeekAbbrName": "周四",
+              "depCityAbroad": true,
+              "depCityCode": "PAR",
+              "depCityName": "巴黎",
+              "depDateTime": "2026-12-24 19:30:00",
+              "depStationCode": "CDG",
+              "depStationName": "戴高乐机场",
+              "depStationShortName": "戴高乐",
+              "depTerm": "T2D",
+              "depWeekAbbrName": "周四",
+              "duration": "90",
+              "marketingTransportName": "易捷航空",
+              "marketingTransportNo": "U23814",
+              "miles": "",
+              "quantity": "6",
+              "seatClassName": "经济舱",
+              "stopInfos": null,
+              "transportType": "飞机"
+            },
+            {
+              "arrCityAbroad": true,
+              "arrCityCode": "DOH",
+              "arrCityName": "多哈",
+              "arrDateTime": "2026-12-25 23:40:00",
+              "arrStationCode": "DOH",
+              "arrStationName": "哈马德国际机场",
+              "arrStationShortName": "哈马德",
+              "arrTerm": "",
+              "arrWeekAbbrName": "周五",
+              "depCityAbroad": true,
+              "depCityCode": "MIL",
+              "depCityName": "米兰",
+              "depDateTime": "2026-12-25 15:40:00",
+              "depStationCode": "MXP",
+              "depStationName": "马尔彭萨机场",
+              "depStationShortName": "马尔彭萨",
+              "depTerm": "T1",
+              "depWeekAbbrName": "周五",
+              "duration": "360",
+              "marketingTransportName": "卡塔尔航空",
+              "marketingTransportNo": "QR128",
+              "miles": "",
+              "quantity": "7",
+              "seatClassName": "经济舱",
+              "stopInfos": null,
+              "transportType": "飞机"
+            },
+            {
+              "arrCityAbroad": false,
+              "arrCityCode": "SHA",
+              "arrCityName": "上海",
+              "arrDateTime": "2026-12-26 22:00:00",
+              "arrStationCode": "PVG",
+              "arrStationName": "浦东国际机场",
+              "arrStationShortName": "浦东",
+              "arrTerm": "T2",
+              "arrWeekAbbrName": "周六",
+              "depCityAbroad": true,
+              "depCityCode": "DOH",
+              "depCityName": "多哈",
+              "depDateTime": "2026-12-26 09:00:00",
+              "depStationCode": "DOH",
+              "depStationName": "哈马德国际机场",
+              "depStationShortName": "哈马德",
+              "depTerm": "",
+              "depWeekAbbrName": "周六",
+              "duration": "480",
+              "marketingTransportName": "卡塔尔航空",
+              "marketingTransportNo": "QR872",
+              "miles": "",
+              "quantity": "7",
+              "seatClassName": "经济舱",
+              "stopInfos": null,
+              "transportType": "飞机"
+            }
+          ],
+          "totalDuration": "2610",
+          "transferDuration": "1680"
+        }
+      ],
+      "jumpUrl": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F1Pml9v",
+      "tags": [
+        "价格最低",
+        "耗时最短"
+      ],
+      "ticketPrice": "4857.00",
+      "totalDuration": "2610"
+    },
+    "location": "https://outfliggys.m.taobao.com/app/trip/rx-iflight-eco/pages/ota?priceType=total&tripType=1&searchSegments=%5B%7B%22arrAirportCode%22%3A%22PVG%22%2C%22arrCityCode%22%3A%22SHA%22%2C%22depAirportCode%22%3A%22CDG%22%2C%22depCityCode%22%3A%22PAR%22%2C%22depDate%22%3A%222026-12-24%22%7D%5D&selectedSegments=%5B%7B%22arrAirportCode%22%3A%22MXP%22%2C%22arrCityCode%22%3A%22MIL%22%2C%22depAirportCode%22%3A%22CDG%22%2C%22depCityCode%22%3A%22PAR%22%2C%22depDate%22%3A%222026-12-24%2019%3A30%3A00%22%2C%22journeySeq%22%3A1%2C%22marketingFlightNo%22%3A%22U23814%22%7D%2C%7B%22arrAirportCode%22%3A%22DOH%22%2C%22arrCityCode%22%3A%22DOH%22%2C%22depAirportCode%22%3A%22MXP%22%2C%22depCityCode%22%3A%22MIL%22%2C%22depDate%22%3A%222026-12-25%2015%3A40%3A00%22%2C%22journeySeq%22%3A1%2C%22marketingFlightNo%22%3A%22QR128%22%7D%2C%7B%22arrAirportCode%22%3A%22PVG%22%2C%22arrCityCode%22%3A%22SHA%22%2C%22depAirportCode%22%3A%22DOH%22%2C%22depCityCode%22%3A%22DOH%22%2C%22depDate%22%3A%222026-12-26%2009%3A00%3A00%22%2C%22journeySeq%22%3A1%2C%22marketingFlightNo%22%3A%22QR872%22%7D%5D&depCityCode=PAR&arrCityCode=SHA&depCityName=%E5%B7%B4%E9%BB%8E&arrCityName=%E4%B8%8A%E6%B5%B7&leaveDate=2026-12-24&aiAction=jump_url&pcOtaMode=1&pcTripType=0&pcLeaveFlightNo=U23814%2CQR128%2CQR872&fpt=flap(2874)flp(4857)ai2c(sk.clawhub)&spm=181.45774641.traffic.0&_pc_redirect=true",
+    "location_params": {
+      "priceType": "total",
+      "tripType": "1",
+      "searchSegments": "[{\"arrAirportCode\":\"PVG\",\"arrCityCode\":\"SHA\",\"depAirportCode\":\"CDG\",\"depCityCode\":\"PAR\",\"depDate\":\"2026-12-24\"}]",
+      "selectedSegments": "[{\"arrAirportCode\":\"MXP\",\"arrCityCode\":\"MIL\",\"depAirportCode\":\"CDG\",\"depCityCode\":\"PAR\",\"depDate\":\"2026-12-24 19:30:00\",\"journeySeq\":1,\"marketingFlightNo\":\"U23814\"},{\"arrAirportCode\":\"DOH\",\"arrCityCode\":\"DOH\",\"depAirportCode\":\"MXP\",\"depCityCode\":\"MIL\",\"depDate\":\"2026-12-25 15:40:00\",\"journeySeq\":1,\"",
+      "depCityCode": "PAR",
+      "arrCityCode": "SHA",
+      "depCityName": "巴黎",
+      "arrCityName": "上海",
+      "leaveDate": "2026-12-24",
+      "aiAction": "jump_url",
+      "pcOtaMode": "1",
+      "pcTripType": "0",
+      "pcLeaveFlightNo": "U23814,QR128,QR872",
+      "fpt": "flap(2874)flp(4857)ai2c(sk.clawhub)",
+      "spm": "181.45774641.traffic.0",
+      "_pc_redirect": "true"
+    }
   }
 }
