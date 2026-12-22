@@ -1459,6 +1459,9 @@ def build_tasks(cfg, today_str):
 def main():
     log.info("=" * 50)
     cfg = load_config()
+    if cfg.get("enabled") is False:
+        log.info("该航线在配置中被停用（enabled=false），跳过")
+        return
     log.info("开始监控 %s 机票（%s）", route_title(cfg), "往返" if cfg["round_trip"] else "单程")
 
     phase, should_run, max_push_per_day = get_current_phase(cfg)

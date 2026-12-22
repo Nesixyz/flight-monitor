@@ -1,5 +1,6 @@
 {
-  "_comment": "Paris <-> Montreal round trip, direct flights only. State lives in state/montreal/, dashboard is published as montreal.html. Stay = return departure date minus outbound arrival date.",
+  "_comment": "DISABLED: Fliggy has no inventory for Paris-Montreal (\"暂无票源\" for YMQ, YUL and the Chinese name, near and far dates). Set enabled to true once a data source that covers this route is added.",
+  "enabled": false,
   "origin": "PAR",
   "destination": "YMQ",
   "origin_name": "巴黎",
