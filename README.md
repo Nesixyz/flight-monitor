@@ -93,6 +93,14 @@ Requirements: Python ≥ 3.9, Node.js ≥ 20, a Fliggy flyai API key, a ServerCh
 
 When you change route, **reset `notified.json` to `{}`**; its keys do not contain the route, so old records would be reported as "no longer matching".
 
+## Tests
+
+```bash
+python3 -m unittest discover -s tests -v
+```
+
+The regression tests cover the booking-URL allowlist, tax-inclusive price handling and the "no longer matching" logic. CI runs them before every monitoring run.
+
 ## Troubleshooting
 
 - **Every date shows "not queried"**: check the Actions log for lines starting with `flyai`. Usual causes are an invalid or expired `FLYAI_API_KEY`, a code the API does not recognise, or Fliggy rate limiting (403).
