@@ -86,8 +86,13 @@ jobs:
       - name: Run regression tests
         run: python3 -m unittest discover -s tests -v
 
+      - name: Probe Trip.com MCP (diagnostic)
+        if: github.event.inputs.probe_date == 'trip'
+        run: python3 scripts/probe_trip.py
+        continue-on-error: true
+
       - name: Probe flyai (diagnostic)
-        if: github.event.inputs.probe_date != ''
+        if: github.event.inputs.probe_date != '' && github.event.inputs.probe_date != 'trip'
         run: python3 scripts/probe_flyai.py
         continue-on-error: true
 
