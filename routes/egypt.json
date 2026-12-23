@@ -1,6 +1,6 @@
 {
-  "_comment": "Paris <-> Cairo round trip, depart 2027-01-20, return 2027-01-25, direct only, no price cap (lowest price watch). State in state/egypt/, dashboard egypt.html.",
-  "enabled": true,
+  "_comment": "Paris <-> Cairo round trip, depart 2027-01-20, return 2027-01-25, direct only, no price cap (lowest price watch). State in state/egypt/, dashboard egypt.html. DISABLED: Fliggy API returns no inventory for PAR>CAI on 2027-01-20/25 (the only nonstops, e.g. Transavia TO4338/TO4339 ~EUR 307, are not sold there).",
+  "enabled": false,
   "origin": "PAR",
   "destination": "CAI",
   "origin_name": "巴黎",
