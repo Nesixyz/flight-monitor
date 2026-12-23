@@ -36,6 +36,7 @@ on:
           - 'all'
           - 'shanghai'
           - 'montreal'
+          - 'egypt'
 
 permissions:
   contents: write
@@ -92,7 +93,7 @@ jobs:
         continue-on-error: true
 
       - name: Run monitor (Paris-Shanghai)
-        if: github.event.inputs.routes != 'montreal' && github.event.inputs.probe_date == ''
+        if: (github.event.inputs.routes == '' || github.event.inputs.routes == 'all' || github.event.inputs.routes == 'shanghai') && github.event.inputs.probe_date == ''
         env:
           # Scheduled runs have no input -> '0'; manual run with 'true' -> '1'
           MANUAL_RUN: ${{ github.event.inputs.manual_run == 'true' && '1' || '0' }}
@@ -105,13 +106,24 @@ jobs:
 
       # Second route. Config is committed in routes/, state in state/montreal/, dashboard at <DASHBOARD_URL>montreal.html
       - name: Run monitor (Paris-Montreal)
-        if: github.event.inputs.routes != 'shanghai' && github.event.inputs.probe_date == ''
+        if: (github.event.inputs.routes == '' || github.event.inputs.routes == 'all' || github.event.inputs.routes == 'montreal') && github.event.inputs.probe_date == ''
         env:
           MANUAL_RUN: ${{ github.event.inputs.manual_run == 'true' && '1' || '0' }}
           MONITOR_CONFIG: routes/montreal.json
           STATE_DIR: state/montreal
           DASHBOARD_FILE: dashboard-montreal.html
           DASHBOARD_URL: ${{ vars.DASHBOARD_URL }}montreal.html
+        run: python3 monitor.py
+        continue-on-error: true
+
+      - name: Run monitor (Paris-Cairo)
+        if: (github.event.inputs.routes == '' || github.event.inputs.routes == 'all' || github.event.inputs.routes == 'egypt') && github.event.inputs.probe_date == ''
+        env:
+          MANUAL_RUN: ${{ github.event.inputs.manual_run == 'true' && '1' || '0' }}
+          MONITOR_CONFIG: routes/egypt.json
+          STATE_DIR: state/egypt
+          DASHBOARD_FILE: dashboard-egypt.html
+          DASHBOARD_URL: ${{ vars.DASHBOARD_URL }}egypt.html
         run: python3 monitor.py
         continue-on-error: true
 
@@ -149,11 +161,12 @@ jobs:
           mkdir -p public
           [ -f dashboard.html ] && cp dashboard.html public/index.html
           [ -f dashboard-montreal.html ] && cp dashboard-montreal.html public/montreal.html
-          if [ -f public/index.html ] || [ -f public/montreal.html ]; then
+          [ -f dashboard-egypt.html ] && cp dashboard-egypt.html public/egypt.html
+          if [ -f public/index.html ] || [ -f public/montreal.html ] || [ -f public/egypt.html ]; then
             # A Pages deploy replaces the whole site, so keep the page that was not regenerated this run
             # (a route skipped its time slot) by fetching it from the live site.
             BASE="${{ vars.DASHBOARD_URL }}"
-            for page in index.html montreal.html; do
+            for page in index.html montreal.html egypt.html; do
               if [ ! -f "public/$page" ] && [ -n "$BASE" ]; then
                 name="$page"; [ "$page" = "index.html" ] && name=""
                 curl -fsS --max-time 20 "${BASE}${name}" -o "public/$page" \

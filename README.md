@@ -120,7 +120,7 @@ Requirements: Python ≥ 3.9, Node.js ≥ 20, a Fliggy flyai API key, a ServerCh
 | `notified.json` | de-duplication state (committed by the bot) |
 | `push_history.json` | daily push counts and cumulative API calls (committed by the bot) |
 | `.github/workflows/monitor.yml` | cron, manual trigger, Pages deployment |
-| `routes/*.json` | extra routes (e.g. `montreal.json`); set `"enabled": true` to run. State goes to `state/<route>/`, dashboard to `<route>.html` |
+| `routes/*.json` | extra routes (e.g. `montreal.json`, `egypt.json`); set `"enabled": true` to run. State goes to `state/<route>/`, dashboard to `<route>.html` |
 | `tests/` | regression tests, run by CI before every monitoring run |
 | `scripts/probe_flyai.py` | diagnostic: tries several flyai query variants (workflow input `probe_date`) |
 
@@ -364,7 +364,7 @@ Prérequis : Python ≥ 3.9, Node.js ≥ 20, une clé API Fliggy flyai, une Send
 | `notified.json` | état de dédoublonnage (commité par le bot) |
 | `push_history.json` | compteurs d'envois et appels API cumulés (commité par le bot) |
 | `.github/workflows/monitor.yml` | cron, déclenchement manuel, déploiement Pages |
-| `routes/*.json` | trajets supplémentaires (ex. `montreal.json`) ; mettre `"enabled": true` pour l'activer. État dans `state/<trajet>/`, tableau de bord `<trajet>.html` |
+| `routes/*.json` | trajets supplémentaires (ex. `montreal.json`, `egypt.json`) ; mettre `"enabled": true` pour l'activer. État dans `state/<trajet>/`, tableau de bord `<trajet>.html` |
 | `tests/` | tests de non-régression, exécutés par la CI avant chaque passage |
 | `scripts/probe_flyai.py` | diagnostic : teste plusieurs variantes de requête flyai (entrée `probe_date`) |
 

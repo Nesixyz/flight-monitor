@@ -1,0 +1,43 @@
+{
+  "_comment": "Paris <-> Cairo round trip, depart 2027-01-20, return 2027-01-25, direct only, no price cap (lowest price watch). State in state/egypt/, dashboard egypt.html.",
+  "enabled": true,
+  "origin": "PAR",
+  "destination": "CAI",
+  "origin_name": "巴黎",
+  "destination_name": "开罗",
+  "date_start": "2027-01-20",
+  "date_end": "2027-01-20",
+  "return_date_start": "2027-01-25",
+  "return_date_end": "2027-01-25",
+  "min_nights": 3,
+  "max_nights": 6,
+  "business_max_price": 99999,
+  "economy_max_price": 99999,
+  "max_transfers": 0,
+  "max_round_trip_price": 99999,
+  "notify_only_when_match": false,
+  "baggage": {
+    "require_checked_return": false,
+    "require_checked_outbound": false,
+    "prefer_checked_outbound": false
+  },
+  "serverchan_key": "",
+  "flyai_api_key": "",
+  "query_interval_sec": 12,
+  "query_timeout_sec": 30,
+  "schedule": {
+    "phase1_end": "2027-01-05",
+    "phase2_end": "2027-01-12",
+    "monitor_end": "2027-01-19"
+  },
+  "push": {
+    "urgent_drop_pct": 5,
+    "urgent_drop_abs": 300
+  },
+  "recommend": {
+    "business_max_price": 99999,
+    "economy_max_price": 99999,
+    "date_start": "2027-01-20",
+    "date_end": "2027-01-25"
+  }
+}

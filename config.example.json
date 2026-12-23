@@ -1,5 +1,6 @@
 {
-  "_comment": "Template used by CI (copied to config.json on every run). Remove return_date_* for one-way search. See README.md.",
+  "enabled": false,
+  "_comment": "Template used by CI (copied to config.json on every run). Remove return_date_* for one-way search. See README.md. | Paris-Shanghai: ticket bought 2026-12-23, monitoring stopped.",
   "origin": "PAR",
   "destination": "SHA",
   "origin_name": "巴黎",
