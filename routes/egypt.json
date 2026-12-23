@@ -11,10 +11,10 @@
   "return_date_end": "2027-01-25",
   "min_nights": 3,
   "max_nights": 6,
-  "business_max_price": 99999,
-  "economy_max_price": 99999,
+  "business_max_price": 20000,
+  "economy_max_price": 20000,
   "max_transfers": 0,
-  "max_round_trip_price": 99999,
+  "max_round_trip_price": 20000,
   "notify_only_when_match": false,
   "baggage": {
     "require_checked_return": false,
@@ -35,9 +35,10 @@
     "urgent_drop_abs": 300
   },
   "recommend": {
-    "business_max_price": 99999,
-    "economy_max_price": 99999,
+    "business_max_price": 20000,
+    "economy_max_price": 20000,
     "date_start": "2027-01-20",
     "date_end": "2027-01-25"
-  }
+  },
+  "api_max_price": 20000
 }
