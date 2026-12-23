@@ -1,0 +1,2214 @@
+{
+ "started": "2026-12-23 09:22:32 UTC",
+ "initialize": {
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+   "protocolVersion": "2025-03-26",
+   "capabilities": {
+    "experimental": {},
+    "resources": {
+     "subscribe": false,
+     "listChanged": false
+    },
+    "tools": {
+     "listChanged": false
+    }
+   },
+   "serverInfo": {
+    "name": "Trip.com",
+    "version": "v2"
+   }
+  }
+ },
+ "tools_list": {
+  "jsonrpc": "2.0",
+  "id": 2,
+  "result": {
+   "tools": [
+    {
+     "name": "search_hotels",
+     "title": "Search hotels",
+     "description": "Search hotels on Trip.com for a destination, check-in and check-out dates, rooms and guests. Returns matching hotels with star rating, guest review scores, location, nightly and total prices, and a link to each hotel's page on Trip.com. Returns the first 10 hotels only, with no further pages: narrow the search with filters or sort to see others. Use it when the user wants to find or compare hotels for specific dates. This tool only searches: it does not book or hold rooms, and prices and availability can change until the user books.",
+     "inputSchema": {
+      "$defs": {
+       "Child": {
+        "properties": {
+         "age": {
+          "maximum": 17,
+          "minimum": 0,
+          "title": "Age",
+          "type": "integer"
+         }
+        },
+        "required": [
+         "age"
+        ],
+        "title": "Child",
+        "type": "object"
+       },
+       "Destination": {
+        "properties": {
+         "type": {
+          "anyOf": [
+           {
+            "enum": [
+             "CITY",
+             "POI",
+             "HOTEL"
+            ],
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "default": null,
+          "title": "Type"
+         },
+         "cityName": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Cityname",
+          "type": "string"
+         },
+         "countryName": {
+          "anyOf": [
+           {
+            "maxLength": 100,
+            "minLength": 1,
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "default": null,
+          "title": "Countryname"
+         },
+         "latitude": {
+          "anyOf": [
+           {
+            "maximum": 90,
+            "minimum": -90,
+            "type": "number"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "default": null,
+          "title": "Latitude"
+         },
+         "longitude": {
+          "anyOf": [
+           {
+            "maximum": 180,
+            "minimum": -180,
+            "type": "number"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "default": null,
+          "title": "Longitude"
+         },
+         "name": {
+          "anyOf": [
+           {
+            "maxLength": 200,
+            "minLength": 1,
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "default": null,
+          "title": "Name"
+         }
+        },
+        "required": [
+         "cityName"
+        ],
+        "title": "Destination",
+        "type": "object"
+       },
+       "DistanceFilter": {
+        "properties": {
+         "maxKilometers": {
+          "title": "Maxkilometers",
+          "type": "number"
+         }
+        },
+        "required": [
+         "maxKilometers"
+        ],
+        "title": "DistanceFilter",
+        "type": "object"
+       },
+       "Filters": {
+        "properties": {
+         "price": {
+          "anyOf": [
+           {
+            "$ref": "#/$defs/PriceFilter"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "default": null
+         },
+         "priceDisplay": {
+          "anyOf": [
+           {
+            "type": "string",
+            "x-known-values": [
+             "NIGHTLY_BEFORE_TAX",
+             "NIGHTLY_WITH_TAX",
+             "STAY_TOTAL_WITH_TAX"
+            ]
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "default": null,
+          "description": "Requested upstream pricing basis; omitted, null, and unknown values do not set a default.",
+          "title": "Pricedisplay"
+         },
+         "starLevels": {
+          "anyOf": [
+           {
+            "items": {
+             "enum": [
+              "ONE_STAR",
+              "TWO_STAR",
+              "THREE_STAR",
+              "FOUR_STAR",
+              "FIVE_STAR"
+             ],
+             "type": "string"
+            },
+            "type": "array"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "default": null,
+          "title": "Starlevels"
+         },
+         "superDiamond": {
+          "anyOf": [
+           {
+            "items": {
+             "enum": [
+              "GOLD",
+              "PLATINUM"
+             ],
+             "type": "string"
+            },
+            "type": "array"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "default": null,
+          "title": "Superdiamond"
+         },
+         "paymentTypes": {
+          "anyOf": [
+           {
+            "items": {
+             "enum": [
+              "PAY_AT_HOTEL",
+              "PAY_ONLINE",
+              "FLASH_STAY",
+              "GIFT_CARD"
+             ],
+             "type": "string"
+            },
+            "type": "array"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "default": null,
+          "title": "Paymenttypes"
+         },
+         "hotelTypes": {
+          "anyOf": [
+           {
+            "items": {
+             "enum": [
+              "HOTEL",
+              "HOMESTAY",
+              "HOTEL_APARTMENT",
+              "YOUTH_HOSTEL",
+              "APARTMENT",
+              "FARMHOUSE",
+              "VILLA",
+              "UNIQUE_ACCOMMODATION",
+              "RESORT",
+              "INN"
+             ],
+             "type": "string"
+            },
+            "type": "array"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "default": null,
+          "title": "Hoteltypes"
+         },
+         "hotelFacilities": {
+          "anyOf": [
+           {
+            "items": {
+             "enum": [
+              "PARKING_AVAILABLE",
+              "PUBLIC_WIFI",
+              "LAUNDRY_ROOM",
+              "SPA",
+              "ENGLISH_SERVICE",
+              "FITNESS_CENTER",
+              "FREE_PARKING",
+              "HALAL_MEALS",
+              "FREE_AIRPORT_TRANSFER",
+              "WATER_PARK",
+              "24_HOUR_FRONT_DESK",
+              "EV_CHARGING",
+              "NEARBY_HALAL_MEALS",
+              "PET_FRIENDLY",
+              "AIRPORT_TRANSFER",
+              "LUGGAGE_STORAGE",
+              "ELEVATOR",
+              "CHILDREN_PLAYGROUND",
+              "RESTAURANT",
+              "KIDS_CLUB",
+              "WAKE_UP_CALL",
+              "CHILDCARE",
+              "ALCOHOL_FREE_ROOM_ON_REQUEST",
+              "BBQ",
+              "CAR_RENTAL",
+              "BAR",
+              "ALCOHOL_FREE_HOTEL",
+              "DESIGNATED_SMOKING_AREA",
+              "STROLLER",
+              "EXECUTIVE_LOUNGE",
+              "SUNBATHING_AREA",
+              "PUBLIC_BATH",
+              "PRIVATE_BEACH"
+             ],
+             "type": "string"
+            },
+            "type": "array"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "default": null,
+          "title": "Hotelfacilities"
+         },
+         "roomFacilities": {
+          "anyOf": [
+           {
+            "items": {
+             "enum": [
+              "KITCHEN",
+              "WASHING_MACHINE",
+              "BATHTUB",
+              "AIR_CONDITIONING",
+              "PRIVATE_BATHROOM",
+              "NON_SMOKING"
+             ],
+             "type": "string"
+            },
+            "type": "array"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "default": null,
+          "title": "Roomfacilities"
+         },
+         "roomFeatures": {
+          "anyOf": [
+           {
+            "items": {
+             "enum": [
+              "FAMILY_ROOM",
+              "SUITE",
+              "MOUNTAIN_VIEW",
+              "LAKE_VIEW",
+              "BALCONY",
+              "TATAMI"
+             ],
+             "type": "string"
+            },
+            "type": "array"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "default": null,
+          "title": "Roomfeatures"
+         },
+         "bedroomCount": {
+          "anyOf": [
+           {
+            "enum": [
+             "STUDIO_OR_ONE",
+             "TWO",
+             "THREE_OR_MORE"
+            ],
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "default": null,
+          "title": "Bedroomcount"
+         },
+         "bedTypes": {
+          "anyOf": [
+           {
+            "items": {
+             "enum": [
+              "DOUBLE_BED",
+              "TWIN_BEDS",
+              "KING_BED",
+              "SINGLE_BED",
+              "MULTIPLE_BEDS",
+              "THREE_BEDS",
+              "OTHER"
+             ],
+             "type": "string"
+            },
+            "type": "array"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "default": null,
+          "title": "Bedtypes"
+         },
+         "meals": {
+          "anyOf": [
+           {
+            "items": {
+             "enum": [
+              "BREAKFAST",
+              "ONE_BREAKFAST",
+              "TWO_BREAKFAST",
+              "DINNER",
+              "ONE_DINNER",
+              "TWO_DINNER",
+              "LUNCH",
+              "ONE_LUNCH",
+              "TWO_LUNCH",
+              "BREAKFAST_AND_DINNER",
+              "BREAKFAST_AND_LUNCH",
+              "LUNCH_AND_DINNER",
+              "ALL_MEALS",
+              "ALL_MEALS_WITH_SNACKS"
+             ],
+             "type": "string"
+            },
+            "type": "array"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "default": null,
+          "title": "Meals"
+         },
+         "ratingThreshold": {
+          "anyOf": [
+           {
+            "enum": [
+             "AT_LEAST_3",
+             "AT_LEAST_3_5",
+             "AT_LEAST_4",
+             "AT_LEAST_4_5",
+             "FIVE",
+             "AT_LEAST_4_7"
+            ],
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "default": null,
+          "title": "Ratingthreshold"
+         },
+         "roomAreaMinSqm": {
+          "anyOf": [
+           {
+            "exclusiveMinimum": 0,
+            "type": "number"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "default": null,
+          "title": "Roomareaminsqm"
+         },
+         "openedOrRenovatedWithin": {
+          "anyOf": [
+           {
+            "enum": [
+             "WITHIN_6_MONTHS",
+             "WITHIN_1_YEAR",
+             "WITHIN_2_YEARS"
+            ],
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "default": null,
+          "title": "Openedorrenovatedwithin"
+         },
+         "distance": {
+          "anyOf": [
+           {
+            "$ref": "#/$defs/DistanceFilter"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "default": null
+         },
+         "bookingPolicies": {
+          "anyOf": [
+           {
+            "items": {
+             "enum": [
+              "BOOKABLE",
+              "INSTANT_CONFIRMATION",
+              "FREE_CANCELLATION",
+              "EXCLUDE_HOURLY_ROOMS"
+             ],
+             "type": "string"
+            },
+            "type": "array"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "default": null,
+          "title": "Bookingpolicies"
+         }
+        },
+        "title": "Filters",
+        "type": "object"
+       },
+       "McpSearchHead": {
+        "properties": {
+         "locale": {
+          "default": "en-US",
+          "description": "Use zh-HK for Traditional Chinese or en-US for English. zh-CN is treated as zh-HK; other locales use en-US.",
+          "title": "Locale",
+          "type": "string"
+         },
+         "currency": {
+          "pattern": "^[A-Z]{3}$",
+          "title": "Currency",
+          "type": "string"
+         },
+         "deviceType": {
+          "enum": [
+           "Desktop",
+           "Mobile"
+          ],
+          "title": "Devicetype",
+          "type": "string"
+         },
+         "userCountryCode": {
+          "title": "Usercountrycode",
+          "type": "string"
+         },
+         "pos": {
+          "title": "Pos",
+          "type": "string"
+         },
+         "uid": {
+          "anyOf": [
+           {
+            "maxLength": 128,
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "default": null,
+          "title": "Uid"
+         }
+        },
+        "required": [
+         "currency",
+         "deviceType",
+         "userCountryCode",
+         "pos"
+        ],
+        "title": "McpSearchHead",
+        "type": "object"
+       },
+       "PriceFilter": {
+        "properties": {
+         "min": {
+          "anyOf": [
+           {
+            "minimum": 0,
+            "type": "number"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "default": null,
+          "title": "Min"
+         },
+         "max": {
+          "anyOf": [
+           {
+            "minimum": 0,
+            "type": "number"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "default": null,
+          "title": "Max"
+         }
+        },
+        "title": "PriceFilter",
+        "type": "object"
+       },
+       "Sort": {
+        "properties": {
+         "by": {
+          "enum": [
+           "RECOMMENDED",
+           "PRICE",
+           "DISTANCE",
+           "POSITIVE_REVIEW",
+           "REVIEW_COUNT",
+           "INTELLIGENT",
+           "WALK_DRIVE_DISTANCE",
+           "STAR"
+          ],
+          "title": "By",
+          "type": "string"
+         },
+         "order": {
+          "enum": [
+           "ASC",
+           "DESC"
+          ],
+          "title": "Order",
+          "type": "string"
+         }
+        },
+        "required": [
+         "by",
+         "order"
+        ],
+        "title": "Sort",
+        "type": "object"
+       },
+       "Stay": {
+        "properties": {
+         "checkIn": {
+          "pattern": "^\\d{8}$",
+          "title": "Checkin",
+          "type": "string"
+         },
+         "checkOut": {
+          "pattern": "^\\d{8}$",
+          "title": "Checkout",
+          "type": "string"
+         },
+         "roomCount": {
+          "maximum": 1,
+          "minimum": 1,
+          "title": "Roomcount",
+          "type": "integer"
+         },
+         "adults": {
+          "maximum": 8,
+          "minimum": 1,
+          "title": "Adults",
+          "type": "integer"
+         },
+         "children": {
+          "anyOf": [
+           {
+            "items": {
+             "$ref": "#/$defs/Child"
+            },
+            "title": "Children",
+            "type": "array"
+           },
+           {
+            "type": "null"
+           }
+          ]
+         }
+        },
+        "required": [
+         "checkIn",
+         "checkOut",
+         "roomCount",
+         "adults"
+        ],
+        "title": "Stay",
+        "type": "object"
+       }
+      },
+      "properties": {
+       "head": {
+        "$ref": "#/$defs/McpSearchHead",
+        "type": "object"
+       },
+       "destination": {
+        "$ref": "#/$defs/Destination",
+        "type": "object"
+       },
+       "stay": {
+        "$ref": "#/$defs/Stay",
+        "type": "object"
+       },
+       "filters": {
+        "anyOf": [
+         {
+          "$ref": "#/$defs/Filters"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null
+       },
+       "sort": {
+        "anyOf": [
+         {
+          "$ref": "#/$defs/Sort"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "description": "Default for POI searches without a hotel type filter: descending review count."
+       }
+      },
+      "required": [
+       "head",
+       "destination",
+       "stay"
+      ],
+      "title": "McpSearch",
+      "type": "object"
+     },
+     "outputSchema": {
+      "type": "object",
+      "required": [
+       "schemaVersion",
+       "requestId",
+       "meta",
+       "data",
+       "warnings",
+       "code",
+       "message"
+      ],
+      "properties": {
+       "schemaVersion": {
+        "const": "v2"
+       },
+       "requestId": {
+        "type": "string"
+       },
+       "code": {
+        "type": "string"
+       },
+       "message": {
+        "type": "string"
+       },
+       "data": {
+        "type": [
+         "object",
+         "null"
+        ]
+       },
+       "warnings": {
+        "type": "array",
+        "items": {
+         "type": "object"
+        }
+       },
+       "error": {
+        "type": [
+         "object",
+         "null"
+        ]
+       },
+       "meta": {
+        "type": "object",
+        "required": [
+         "capabilityId",
+         "businessStatus"
+        ]
+       }
+      }
+     },
+     "annotations": {
+      "title": "Search hotels",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+     },
+     "_meta": {
+      "ui": {
+       "resourceUri": "ui://trip-hotels/search-v2-512ef359",
+       "visibility": [
+        "model",
+        "app"
+       ]
+      },
+      "ui/resourceUri": "ui://trip-hotels/search-v2-512ef359",
+      "openai/outputTemplate": "ui://trip-hotels/search-v2-512ef359"
+     }
+    },
+    {
+     "name": "search_trains",
+     "title": "Search trains",
+     "description": "Search train tickets on Trip.com between two stations or cities on a departure date. Name each place by its station or city name. Returns trains with departure and arrival times, duration, changes, the lowest fare and a Trip.com booking link. A return trip takes two calls: first tripType return with returnDate lists the outbound trains; after the user picks one, call again with leg inbound and selectedOutbound copied from that train to list the return trains. This tool only searches and does not book or hold seats: the user confirms the price and availability on the Trip.com page linked from each train.",
+     "inputSchema": {
+      "$defs": {
+       "TrainSearchHead": {
+        "additionalProperties": false,
+        "description": "Locale and currency for station names and fares.",
+        "properties": {
+         "locale": {
+          "description": "BCP 47 locale, for example en-XX or zh-HK.",
+          "maxLength": 16,
+          "pattern": "^[a-z]{2,3}(?:-[A-Z]{2})?$",
+          "title": "Locale",
+          "type": "string"
+         },
+         "currency": {
+          "description": "ISO 4217 currency code, for example GBP or EUR.",
+          "pattern": "^[A-Z]{3}$",
+          "title": "Currency",
+          "type": "string"
+         }
+        },
+        "required": [
+         "locale",
+         "currency"
+        ],
+        "title": "TrainSearchHead",
+        "type": "object"
+       },
+       "TrainSelectedOutbound": {
+        "additionalProperties": false,
+        "description": "The outbound the user picked in step 1.\n\nCopy departureDateTime, arrivalDateTime and trainNumbers from that offer.",
+        "properties": {
+         "departureDateTime": {
+          "description": "The offer's departureDateTime.",
+          "maxLength": 64,
+          "title": "Departuredatetime",
+          "type": "string"
+         },
+         "arrivalDateTime": {
+          "description": "The offer's arrivalDateTime.",
+          "maxLength": 64,
+          "title": "Arrivaldatetime",
+          "type": "string"
+         },
+         "trainNumbers": {
+          "anyOf": [
+           {
+            "items": {
+             "maxLength": 64,
+             "minLength": 1,
+             "type": "string"
+            },
+            "maxItems": 20,
+            "minItems": 1,
+            "type": "array"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "default": null,
+          "description": "The offer's trainNumbers (the trains: list in the text result), to tell apart equal times.",
+          "title": "Trainnumbers"
+         }
+        },
+        "required": [
+         "departureDateTime",
+         "arrivalDateTime"
+        ],
+        "title": "TrainSelectedOutbound",
+        "type": "object"
+       },
+       "TrainV2Coordinate": {
+        "additionalProperties": false,
+        "properties": {
+         "longitude": {
+          "maxLength": 64,
+          "minLength": 1,
+          "title": "Longitude",
+          "type": "string"
+         },
+         "latitude": {
+          "maxLength": 64,
+          "minLength": 1,
+          "title": "Latitude",
+          "type": "string"
+         }
+        },
+        "required": [
+         "longitude",
+         "latitude"
+        ],
+        "title": "TrainV2Coordinate",
+        "type": "object"
+       },
+       "TrainV2DiscountCard": {
+        "additionalProperties": false,
+        "properties": {
+         "name": {
+          "anyOf": [
+           {
+            "maxLength": 128,
+            "minLength": 1,
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "default": null,
+          "title": "Name"
+         },
+         "code": {
+          "anyOf": [
+           {
+            "maxLength": 64,
+            "minLength": 1,
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "default": null,
+          "title": "Code"
+         },
+         "number": {
+          "anyOf": [
+           {
+            "maxLength": 128,
+            "minLength": 1,
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "default": null,
+          "title": "Number"
+         },
+         "count": {
+          "anyOf": [
+           {
+            "minimum": 1,
+            "type": "integer"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "default": null,
+          "title": "Count"
+         }
+        },
+        "title": "TrainV2DiscountCard",
+        "type": "object"
+       },
+       "TrainV2Location": {
+        "additionalProperties": false,
+        "properties": {
+         "code": {
+          "anyOf": [
+           {
+            "maxLength": 64,
+            "minLength": 1,
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "default": null,
+          "description": "Station code, as returned in a previous result.",
+          "title": "Code"
+         },
+         "name": {
+          "anyOf": [
+           {
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "default": null,
+          "description": "Station or city name, for example London or Manchester Piccadilly.",
+          "title": "Name"
+         },
+         "coordinate": {
+          "anyOf": [
+           {
+            "$ref": "#/$defs/TrainV2Coordinate"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "default": null
+         },
+         "gsPoiId": {
+          "anyOf": [
+           {
+            "type": "integer"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "default": null,
+          "description": "Trip.com POI id from a previous result; prefer name.",
+          "title": "Gspoiid"
+         },
+         "gsDistrictId": {
+          "anyOf": [
+           {
+            "type": "integer"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "default": null,
+          "description": "Trip.com district id from a previous result; prefer name.",
+          "title": "Gsdistrictid"
+         }
+        },
+        "title": "TrainV2Location",
+        "type": "object"
+       },
+       "TrainV2Passenger": {
+        "additionalProperties": false,
+        "properties": {
+         "type": {
+          "anyOf": [
+           {
+            "enum": [
+             1,
+             2,
+             3,
+             4,
+             5
+            ],
+            "type": "integer"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "default": null,
+          "description": "1 child, 2 adult, 3 senior, 4 baby, 5 youth.",
+          "title": "Type"
+         },
+         "age": {
+          "anyOf": [
+           {
+            "minimum": 0,
+            "type": "integer"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "default": null,
+          "title": "Age"
+         },
+         "discountCards": {
+          "anyOf": [
+           {
+            "items": {
+             "$ref": "#/$defs/TrainV2DiscountCard"
+            },
+            "type": "array"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "default": null,
+          "title": "Discountcards"
+         }
+        },
+        "title": "TrainV2Passenger",
+        "type": "object"
+       },
+       "TrainV2Preference": {
+        "additionalProperties": false,
+        "properties": {
+         "earliestDepartureTime": {
+          "anyOf": [
+           {
+            "description": "Local time, HH:mm.",
+            "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$",
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "default": null,
+          "title": "Earliestdeparturetime"
+         },
+         "latestDepartureTime": {
+          "anyOf": [
+           {
+            "description": "Local time, HH:mm.",
+            "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$",
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "default": null,
+          "title": "Latestdeparturetime"
+         },
+         "earliestArrivalTime": {
+          "anyOf": [
+           {
+            "description": "Local time, HH:mm.",
+            "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$",
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "default": null,
+          "title": "Earliestarrivaltime"
+         },
+         "latestArrivalTime": {
+          "anyOf": [
+           {
+            "description": "Local time, HH:mm.",
+            "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$",
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "default": null,
+          "title": "Latestarrivaltime"
+         },
+         "minPrice": {
+          "anyOf": [
+           {
+            "minimum": 0,
+            "type": "number"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "default": null,
+          "title": "Minprice"
+         },
+         "maxPrice": {
+          "anyOf": [
+           {
+            "minimum": 0,
+            "type": "number"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "default": null,
+          "title": "Maxprice"
+         },
+         "excludeSplitTickets": {
+          "anyOf": [
+           {
+            "type": "boolean"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "default": null,
+          "title": "Excludesplittickets"
+         },
+         "directOnly": {
+          "anyOf": [
+           {
+            "type": "boolean"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "default": null,
+          "title": "Directonly"
+         },
+         "sortBy": {
+          "anyOf": [
+           {
+            "enum": [
+             "CHEAPEST",
+             "EARLIEST",
+             "FASTEST",
+             "LATEST"
+            ],
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "default": null,
+          "title": "Sortby"
+         },
+         "carriers": {
+          "anyOf": [
+           {
+            "items": {
+             "maxLength": 32,
+             "minLength": 1,
+             "type": "string"
+            },
+            "minItems": 1,
+            "type": "array"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "default": null,
+          "title": "Carriers"
+         }
+        },
+        "title": "TrainV2Preference",
+        "type": "object"
+       }
+      },
+      "additionalProperties": false,
+      "properties": {
+       "head": {
+        "$ref": "#/$defs/TrainSearchHead",
+        "type": "object"
+       },
+       "departureLocation": {
+        "$ref": "#/$defs/TrainV2Location",
+        "type": "object"
+       },
+       "arrivalLocation": {
+        "$ref": "#/$defs/TrainV2Location",
+        "type": "object"
+       },
+       "departureDate": {
+        "description": "YYYY-MM-DD.",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "title": "Departuredate",
+        "type": "string"
+       },
+       "tripType": {
+        "default": "single",
+        "enum": [
+         "single",
+         "return"
+        ],
+        "title": "Triptype",
+        "type": "string"
+       },
+       "returnDate": {
+        "anyOf": [
+         {
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "description": "YYYY-MM-DD. Required for, and only allowed with, tripType return.",
+        "title": "Returndate"
+       },
+       "preference": {
+        "anyOf": [
+         {
+          "$ref": "#/$defs/TrainV2Preference"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null
+       },
+       "passengers": {
+        "description": "Defaults to one adult.",
+        "items": {
+         "$ref": "#/$defs/TrainV2Passenger"
+        },
+        "maxItems": 9,
+        "minItems": 1,
+        "title": "Passengers",
+        "type": "array"
+       },
+       "discountCards": {
+        "anyOf": [
+         {
+          "items": {
+           "$ref": "#/$defs/TrainV2DiscountCard"
+          },
+          "type": "array"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Discountcards"
+       },
+       "limit": {
+        "default": 5,
+        "maximum": 20,
+        "minimum": 1,
+        "title": "Limit",
+        "type": "integer"
+       },
+       "leg": {
+        "anyOf": [
+         {
+          "enum": [
+           "outbound",
+           "inbound"
+          ],
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "description": "Return trips only. outbound (the default) lists outbound trains; inbound lists the return trains of selectedOutbound.",
+        "title": "Leg"
+       },
+       "selectedOutbound": {
+        "anyOf": [
+         {
+          "$ref": "#/$defs/TrainSelectedOutbound"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "description": "Required with, and only allowed with, leg inbound."
+       }
+      },
+      "required": [
+       "head",
+       "departureLocation",
+       "arrivalLocation",
+       "departureDate"
+      ],
+      "title": "TrainSearchV2Request",
+      "type": "object"
+     },
+     "outputSchema": {
+      "type": "object",
+      "required": [
+       "schemaVersion",
+       "requestId",
+       "meta",
+       "data",
+       "warnings",
+       "code",
+       "message"
+      ],
+      "properties": {
+       "schemaVersion": {
+        "const": "v2"
+       },
+       "requestId": {
+        "type": "string"
+       },
+       "code": {
+        "type": "string"
+       },
+       "message": {
+        "type": "string"
+       },
+       "data": {
+        "type": [
+         "object",
+         "null"
+        ]
+       },
+       "warnings": {
+        "type": "array",
+        "items": {
+         "type": "object"
+        }
+       },
+       "error": {
+        "type": [
+         "object",
+         "null"
+        ]
+       },
+       "meta": {
+        "type": "object",
+        "required": [
+         "capabilityId",
+         "businessStatus"
+        ]
+       }
+      }
+     },
+     "annotations": {
+      "title": "Search trains",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+     },
+     "_meta": {
+      "ui": {
+       "resourceUri": "ui://trip-trains/search-v1-512ef359",
+       "visibility": [
+        "model",
+        "app"
+       ]
+      },
+      "ui/resourceUri": "ui://trip-trains/search-v1-512ef359",
+      "openai/outputTemplate": "ui://trip-trains/search-v1-512ef359"
+     }
+    },
+    {
+     "name": "recommend_airport_transfers",
+     "title": "Airport transfers",
+     "description": "Quote airport pick-up and drop-off vehicles on Trip.com for a flight, a time and a hotel or address. For airport_pickup give the airport, the hotel and the arriving flightNumber with its flightDepartDate; the quote follows the flight's arrival time. For airport_dropoff give the hotel and the airport and the local time the traveler leaves. Returns the available vehicles with capacity, luggage room and price in the requested currency, each with a Trip.com booking link. This tool only quotes: it does not book or hold a vehicle, and prices can change until the user books.",
+     "inputSchema": {
+      "additionalProperties": false,
+      "description": "One airport ride inquiry; the quotes come back in the currency named here.",
+      "properties": {
+       "categoryCode": {
+        "description": "airport_pickup meets the traveler at the airport; airport_dropoff takes them there.",
+        "enum": [
+         "airport_pickup",
+         "airport_dropoff"
+        ],
+        "title": "Categorycode",
+        "type": "string"
+       },
+       "flightNumber": {
+        "anyOf": [
+         {
+          "maxLength": 16,
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "description": "Arriving flight number for airport_pickup, such as TG600; the ride follows its arrival time.",
+        "title": "Flightnumber"
+       },
+       "flightDepartDate": {
+        "anyOf": [
+         {
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "description": "Departure date of that flight as YYYY-MM-DD.",
+        "title": "Flightdepartdate"
+       },
+       "useTime": {
+        "anyOf": [
+         {
+          "maxLength": 32,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}( \\d{2}:\\d{2}:\\d{2})?$",
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "description": "Local date and time of the ride as YYYY-MM-DD HH:mm:ss. A bare YYYY-MM-DD is quoted at 12:00:00, or at the flight's arrival time when flightNumber is given. Omit only when asking the user for the time.",
+        "title": "Usetime"
+       },
+       "startPoiName": {
+        "anyOf": [
+         {
+          "maxLength": 200,
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "description": "Airport name for airport_pickup; the origin hotel or address for airport_dropoff.",
+        "title": "Startpoiname"
+       },
+       "endPoiName": {
+        "anyOf": [
+         {
+          "maxLength": 200,
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "description": "Destination hotel or address for airport_pickup; the airport name for airport_dropoff.",
+        "title": "Endpoiname"
+       },
+       "adultCount": {
+        "anyOf": [
+         {
+          "maximum": 20,
+          "minimum": 0,
+          "type": "integer"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "description": "Adult passengers.",
+        "title": "Adultcount"
+       },
+       "childCount": {
+        "anyOf": [
+         {
+          "maximum": 20,
+          "minimum": 0,
+          "type": "integer"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "description": "Child passengers.",
+        "title": "Childcount"
+       },
+       "currency": {
+        "description": "ISO 4217 code the quotes are shown in, such as HKD.",
+        "pattern": "^[A-Z]{3}$",
+        "title": "Currency",
+        "type": "string"
+       },
+       "locale": {
+        "default": "en-US",
+        "description": "BCP 47 locale for names and quote text, such as en-US, zh-HK or ja-JP. Case and '_' separators are normalized, a Hant/Hans script part is dropped; zh-CN is treated as zh-HK, and other locales pass through.",
+        "maxLength": 16,
+        "pattern": "^[a-z]{2,3}(?:-[A-Z]{2})?$",
+        "title": "Locale",
+        "type": "string"
+       }
+      },
+      "required": [
+       "categoryCode",
+       "currency"
+      ],
+      "title": "McpAirportTransfer",
+      "type": "object"
+     },
+     "outputSchema": {
+      "type": "object",
+      "required": [
+       "schemaVersion",
+       "requestId",
+       "meta",
+       "data",
+       "warnings",
+       "code",
+       "message"
+      ],
+      "properties": {
+       "schemaVersion": {
+        "const": "v2"
+       },
+       "requestId": {
+        "type": "string"
+       },
+       "code": {
+        "type": "string"
+       },
+       "message": {
+        "type": "string"
+       },
+       "data": {
+        "type": [
+         "object",
+         "null"
+        ]
+       },
+       "warnings": {
+        "type": "array",
+        "items": {
+         "type": "object"
+        }
+       },
+       "error": {
+        "type": [
+         "object",
+         "null"
+        ]
+       },
+       "meta": {
+        "type": "object",
+        "required": [
+         "capabilityId",
+         "businessStatus"
+        ]
+       }
+      }
+     },
+     "annotations": {
+      "title": "Airport transfers",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+     },
+     "_meta": {
+      "ui": {
+       "resourceUri": "ui://trip-airport-transfers/search-v1-512ef359",
+       "visibility": [
+        "model",
+        "app"
+       ]
+      },
+      "ui/resourceUri": "ui://trip-airport-transfers/search-v1-512ef359",
+      "openai/outputTemplate": "ui://trip-airport-transfers/search-v1-512ef359"
+     }
+    },
+    {
+     "name": "search_car_rentals",
+     "title": "Search car rentals",
+     "description": "Search rental cars on Trip.com for a pickup place, a pickup time and a return time. Name the pickup by its airport, station, hotel or address; the car is returned there unless dropoff names another place. Pickups in mainland China are not supported. Optional filters narrow the cars by vehicle group, brand, seats, transmission, extras and drive type. Returns the few cars Trip.com recommends with the supplier, seats, transmission, daily and total price and a Trip.com booking link, plus a link to the full result list. This tool only searches: it does not book or hold a car, and prices and availability can change until the user books on Trip.com.",
+     "inputSchema": {
+      "$defs": {
+       "CarRentalFilters": {
+        "additionalProperties": false,
+        "properties": {
+         "vehicleGroups": {
+          "anyOf": [
+           {
+            "items": {
+             "enum": [
+              "suv",
+              "mpv",
+              "economy",
+              "comfort",
+              "luxury",
+              "sports",
+              "rv",
+              "minibus",
+              "pickup"
+             ],
+             "type": "string"
+            },
+            "maxItems": 1,
+            "minItems": 1,
+            "type": "array"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "default": null,
+          "description": "One vehicle group; the search takes a single one.",
+          "title": "Vehiclegroups"
+         },
+         "brands": {
+          "anyOf": [
+           {
+            "items": {
+             "maxLength": 64,
+             "minLength": 1,
+             "type": "string"
+            },
+            "maxItems": 10,
+            "minItems": 1,
+            "type": "array"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "default": null,
+          "title": "Brands"
+         },
+         "vehicleNames": {
+          "anyOf": [
+           {
+            "items": {
+             "maxLength": 64,
+             "minLength": 1,
+             "type": "string"
+            },
+            "maxItems": 10,
+            "minItems": 1,
+            "type": "array"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "default": null,
+          "title": "Vehiclenames"
+         },
+         "seats": {
+          "anyOf": [
+           {
+            "$ref": "#/$defs/CarRentalSeats"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "default": null
+         },
+         "transmission": {
+          "anyOf": [
+           {
+            "enum": [
+             "auto",
+             "manual"
+            ],
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "default": null,
+          "title": "Transmission"
+         },
+         "equipment": {
+          "anyOf": [
+           {
+            "items": {
+             "enum": [
+              "child_seat",
+              "snow_tire",
+              "gps",
+              "etc",
+              "wifi",
+              "antiskid_chain",
+              "extra_driver"
+             ],
+             "type": "string"
+            },
+            "maxItems": 7,
+            "minItems": 1,
+            "type": "array"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "default": null,
+          "description": "Extras the car must offer; all of them.",
+          "title": "Equipment"
+         },
+         "driveType": {
+          "anyOf": [
+           {
+            "enum": [
+             "awd",
+             "fwd",
+             "rwd"
+            ],
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "default": null,
+          "title": "Drivetype"
+         }
+        },
+        "title": "CarRentalFilters",
+        "type": "object"
+       },
+       "CarRentalHead": {
+        "additionalProperties": false,
+        "properties": {
+         "locale": {
+          "description": "Language and region, for example en-US. The region is required.",
+          "maxLength": 16,
+          "pattern": "^[a-z]{2,3}-[A-Z]{2}$",
+          "title": "Locale",
+          "type": "string"
+         },
+         "currency": {
+          "pattern": "^[A-Z]{3}$",
+          "title": "Currency",
+          "type": "string"
+         },
+         "deviceType": {
+          "default": "Desktop",
+          "description": "The traveller's device: Desktop for desktop web, Mobile for mobile web or an app.",
+          "enum": [
+           "Desktop",
+           "Mobile"
+          ],
+          "title": "Devicetype",
+          "type": "string"
+         }
+        },
+        "required": [
+         "locale",
+         "currency"
+        ],
+        "title": "CarRentalHead",
+        "type": "object"
+       },
+       "CarRentalLocation": {
+        "additionalProperties": false,
+        "description": "A pickup or dropoff point. ``name`` alone is enough: the search service resolves the rest.",
+        "properties": {
+         "name": {
+          "description": "Airport, station, hotel or address name.",
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+         },
+         "cityId": {
+          "anyOf": [
+           {
+            "minimum": 1,
+            "type": "integer"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "default": null,
+          "description": "Trip city ID.",
+          "title": "Cityid"
+         },
+         "cityName": {
+          "anyOf": [
+           {
+            "maxLength": 100,
+            "minLength": 1,
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "default": null,
+          "title": "Cityname"
+         },
+         "latitude": {
+          "anyOf": [
+           {
+            "maximum": 90,
+            "minimum": -90,
+            "type": "number"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "default": null,
+          "title": "Latitude"
+         },
+         "longitude": {
+          "anyOf": [
+           {
+            "maximum": 180,
+            "minimum": -180,
+            "type": "number"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "default": null,
+          "title": "Longitude"
+         },
+         "locationType": {
+          "anyOf": [
+           {
+            "enum": [
+             "airport",
+             "train",
+             "city",
+             "other"
+            ],
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "default": null,
+          "title": "Locationtype"
+         },
+         "locationCode": {
+          "anyOf": [
+           {
+            "maxLength": 16,
+            "minLength": 1,
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "default": null,
+          "description": "IATA code of an airport.",
+          "title": "Locationcode"
+         }
+        },
+        "required": [
+         "name"
+        ],
+        "title": "CarRentalLocation",
+        "type": "object"
+       },
+       "CarRentalSeats": {
+        "additionalProperties": false,
+        "properties": {
+         "min": {
+          "anyOf": [
+           {
+            "maximum": 99,
+            "minimum": 1,
+            "type": "integer"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "default": null,
+          "title": "Min"
+         },
+         "exact": {
+          "anyOf": [
+           {
+            "maximum": 99,
+            "minimum": 1,
+            "type": "integer"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "default": null,
+          "title": "Exact"
+         }
+        },
+        "title": "CarRentalSeats",
+        "type": "object"
+       }
+      },
+      "additionalProperties": false,
+      "properties": {
+       "head": {
+        "$ref": "#/$defs/CarRentalHead",
+        "type": "object"
+       },
+       "pickup": {
+        "$ref": "#/$defs/CarRentalLocation",
+        "type": "object"
+       },
+       "dropoff": {
+        "anyOf": [
+         {
+          "$ref": "#/$defs/CarRentalLocation"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "description": "Defaults to the pickup point."
+       },
+       "pickupTime": {
+        "description": "Local time at the pickup point.",
+        "maxLength": 19,
+        "pattern": "^\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}(:\\d{2})?$",
+        "title": "Pickuptime",
+        "type": "string"
+       },
+       "dropoffTime": {
+        "description": "Local time at the dropoff point.",
+        "maxLength": 19,
+        "pattern": "^\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}(:\\d{2})?$",
+        "title": "Dropofftime",
+        "type": "string"
+       },
+       "filters": {
+        "anyOf": [
+         {
+          "$ref": "#/$defs/CarRentalFilters"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null
+       },
+       "query": {
+        "anyOf": [
+         {
+          "maxLength": 500,
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "description": "The traveller's own words for this search; the search service uses them to check the conditions.",
+        "title": "Query"
+       }
+      },
+      "required": [
+       "head",
+       "pickup",
+       "pickupTime",
+       "dropoffTime"
+      ],
+      "title": "CarRentalSearchRequest",
+      "type": "object"
+     },
+     "outputSchema": {
+      "type": "object",
+      "required": [
+       "schemaVersion",
+       "requestId",
+       "meta",
+       "data",
+       "warnings",
+       "code",
+       "message"
+      ],
+      "properties": {
+       "schemaVersion": {
+        "const": "v2"
+       },
+       "requestId": {
+        "type": "string"
+       },
+       "code": {
+        "type": "string"
+       },
+       "message": {
+        "type": "string"
+       },
+       "data": {
+        "type": [
+         "object",
+         "null"
+        ]
+       },
+       "warnings": {
+        "type": "array",
+        "items": {
+         "type": "object"
+        }
+       },
+       "error": {
+        "type": [
+         "object",
+         "null"
+        ]
+       },
+       "meta": {
+        "type": "object",
+        "required": [
+         "capabilityId",
+         "businessStatus"
+        ]
+       }
+      }
+     },
+     "annotations": {
+      "title": "Search car rentals",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+     },
+     "_meta": {
+      "ui": {
+       "resourceUri": "ui://trip-car-rentals/search-v1-512ef359",
+       "visibility": [
+        "model",
+        "app"
+       ]
+      },
+      "ui/resourceUri": "ui://trip-car-rentals/search-v1-512ef359",
+      "openai/outputTemplate": "ui://trip-car-rentals/search-v1-512ef359"
+     }
+    }
+   ]
+  }
+ },
+ "calls": [
+  {
+   "label": "RT PAR>YMQ app dates 3/29-5/31 nonstop",
+   "args": {
+    "head": {
+     "locale": "en-US",
+     "language": "en",
+     "currency": "CNY"
+    },
+    "route": {
+     "departureCity": "PAR",
+     "arrivalCity": "YMQ"
+    },
+    "dates": {
+     "departureStart": "2027-03-29",
+     "departureEnd": "2027-03-29",
+     "returnStart": "2027-05-31",
+     "returnEnd": "2027-05-31"
+    },
+    "tripType": "RT",
+    "cabin": "Y",
+    "passengers": {
+     "adults": 1,
+     "children": 0,
+     "infants": 0
+    },
+    "limit": 10,
+    "filters": {
+     "nonstopOnly": true
+    }
+   },
+   "response_chars": 118,
+   "response": "{\"jsonrpc\": \"2.0\", \"id\": 3, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"Tool is unavailable\"}], \"isError\": true}}"
+  },
+  {
+   "label": "RT PAR>YMQ window 3/27-3/31 x 5/29-5/31",
+   "args": {
+    "head": {
+     "locale": "en-US",
+     "language": "en",
+     "currency": "CNY"
+    },
+    "route": {
+     "departureCity": "PAR",
+     "arrivalCity": "YMQ"
+    },
+    "dates": {
+     "departureStart": "2027-03-27",
+     "departureEnd": "2027-03-31",
+     "returnStart": "2027-05-29",
+     "returnEnd": "2027-05-31"
+    },
+    "tripType": "RT",
+    "cabin": "Y",
+    "passengers": {
+     "adults": 1,
+     "children": 0,
+     "infants": 0
+    },
+    "limit": 20
+   },
+   "response_chars": 118,
+   "response": "{\"jsonrpc\": \"2.0\", \"id\": 4, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"Tool is unavailable\"}], \"isError\": true}}"
+  },
+  {
+   "label": "CONTROL OW PAR>SHA 2027-01-05..07",
+   "args": {
+    "head": {
+     "locale": "en-US",
+     "language": "en",
+     "currency": "CNY"
+    },
+    "route": {
+     "departureCity": "PAR",
+     "arrivalCity": "SHA"
+    },
+    "dates": {
+     "departureStart": "2027-01-05",
+     "departureEnd": "2027-01-07"
+    },
+    "tripType": "OW",
+    "cabin": "Y",
+    "passengers": {
+     "adults": 1,
+     "children": 0,
+     "infants": 0
+    },
+    "limit": 5
+   },
+   "response_chars": 118,
+   "response": "{\"jsonrpc\": \"2.0\", \"id\": 5, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"Tool is unavailable\"}], \"isError\": true}}"
+  }
+ ]
+}
