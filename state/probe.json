@@ -1,62 +1,89 @@
 [
   {
     "probe": "RT PAR>YUL 3/29-5/31 (app dates)",
-    "raw_stdout": "",
-    "stderr": "MCP HTTP 451: \nBody: {\"jsonrpc\":\"2.0\",\"id\":\"1\",\"error\":{\"code\":-32603,\"message\":\"Abnormal access behavior detected by risk control\"}}\n",
-    "rc": 1
+    "status": 1,
+    "message": "机票：本次查询范围内暂无票源。已下发筛选条件（去程到达机场YUL、返程出发机场YUL），可能影响结果",
+    "items": 0
   },
   {
     "probe": "RT CDG>YUL 3/29-5/31",
-    "raw_stdout": "",
-    "stderr": "MCP HTTP 451: \nBody: {\"jsonrpc\":\"2.0\",\"id\":\"1\",\"error\":{\"code\":-32603,\"message\":\"Abnormal access behavior detected by risk control\"}}\n",
-    "rc": 1
+    "status": 1,
+    "message": "机票：本次查询范围内暂无票源。不同请求分别下发了筛选条件「去程出发机场CDG、去程到达机场YUL、返程出发机场YUL、返程到达机场CDG」、「去程到达机场YUL、返程出发机场YUL」，可能影响结果",
+    "items": 0
   },
   {
     "probe": "RT PAR>YMQ 3/29-5/31",
-    "raw_stdout": "",
-    "stderr": "MCP HTTP 451: \nBody: {\"jsonrpc\":\"2.0\",\"id\":\"1\",\"error\":{\"code\":-32603,\"message\":\"Abnormal access behavior detected by risk control\"}}\n",
-    "rc": 1
+    "status": 1,
+    "message": "机票：本次查询范围内暂无票源",
+    "items": 0
   },
   {
     "probe": "OW PAR>YUL 3/29",
-    "raw_stdout": "",
-    "stderr": "MCP HTTP 451: \nBody: {\"jsonrpc\":\"2.0\",\"id\":\"1\",\"error\":{\"code\":-32603,\"message\":\"Abnormal access behavior detected by risk control\"}}\n",
-    "rc": 1
+    "status": 1,
+    "message": "机票：本次查询范围内暂无票源。已下发筛选条件（到达机场YUL），可能影响结果",
+    "items": 0
   },
   {
     "probe": "OW PAR>YUL 3/29 direct",
-    "raw_stdout": "",
-    "stderr": "MCP HTTP 451: \nBody: {\"jsonrpc\":\"2.0\",\"id\":\"1\",\"error\":{\"code\":-32603,\"message\":\"Abnormal access behavior detected by risk control\"}}\n",
-    "rc": 1
+    "status": 1,
+    "message": "机票：本次查询范围内暂无票源。已下发筛选条件（仅直飞、到达机场YUL），可能影响结果",
+    "items": 0
   },
   {
     "probe": "OW PAR>YUL 2027-01-20",
-    "raw_stdout": "",
-    "stderr": "MCP HTTP 451: \nBody: {\"jsonrpc\":\"2.0\",\"id\":\"1\",\"error\":{\"code\":-32603,\"message\":\"Abnormal access behavior detected by risk control\"}}\n",
-    "rc": 1
+    "status": 1,
+    "message": "机票：本次查询范围内暂无票源。已下发筛选条件（到达机场YUL），可能影响结果",
+    "items": 0
   },
   {
     "probe": "OW PAR>YUL 2027-02-20",
-    "raw_stdout": "",
-    "stderr": "MCP HTTP 451: \nBody: {\"jsonrpc\":\"2.0\",\"id\":\"1\",\"error\":{\"code\":-32603,\"message\":\"Abnormal access behavior detected by risk control\"}}\n",
-    "rc": 1
+    "status": 1,
+    "message": "机票：本次查询范围内暂无票源。已下发筛选条件（到达机场YUL），可能影响结果",
+    "items": 0
   },
   {
     "probe": "RANGE PAR>YUL 3/27-3/31",
-    "raw_stdout": "",
-    "stderr": "MCP HTTP 451: \nBody: {\"jsonrpc\":\"2.0\",\"id\":\"1\",\"error\":{\"code\":-32603,\"message\":\"Abnormal access behavior detected by risk control\"}}\n",
-    "rc": 1
+    "status": 1,
+    "message": "机票：本次查询范围内暂无票源。已下发筛选条件（到达机场YUL），可能影响结果",
+    "items": 0
   },
   {
     "probe": "CONTROL OW PAR>SHA 3/29",
-    "raw_stdout": "",
-    "stderr": "MCP HTTP 451: \nBody: {\"jsonrpc\":\"2.0\",\"id\":\"1\",\"error\":{\"code\":-32603,\"message\":\"Abnormal access behavior detected by risk control\"}}\n",
-    "rc": 1
+    "status": 1,
+    "message": "机票：本次查询范围内暂无票源",
+    "items": 0
   },
   {
     "probe": "CONTROL OW PAR>SHA 2027-01-20",
-    "raw_stdout": "",
-    "stderr": "MCP HTTP 451: \nBody: {\"jsonrpc\":\"2.0\",\"id\":\"1\",\"error\":{\"code\":-32603,\"message\":\"Abnormal access behavior detected by risk control\"}}\n",
-    "rc": 1
+    "status": 0,
+    "message": "success",
+    "items": 10,
+    "keys": [
+      "journeys",
+      "jumpUrl",
+      "tags",
+      "ticketPrice",
+      "totalDuration"
+    ],
+    "samples": [
+      {
+        "price": "4057.00",
+        "legs": [
+          "2027-01-20 12:25 东航MU554 PAR>SHA x1"
+        ]
+      },
+      {
+        "price": "4440.00",
+        "legs": [
+          "2027-01-20 23:20 法国航空AF116 PAR>SHA x1"
+        ]
+      },
+      {
+        "price": "2785.00",
+        "legs": [
+          "2027-01-20 08:25 布鲁塞尔航空SN3632 PAR>SHA x2"
+        ]
+      }
+    ]
   }
 ]
