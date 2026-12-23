@@ -1,0 +1,22 @@
+{
+  "time": "2026-12-24 00:36:40",
+  "queries": 2,
+  "api_failures": 0,
+  "unqueried_dates": 0,
+  "matching_legs": 0,
+  "cheapest_economy_seen": {},
+  "api_notes": [
+    {
+      "date": "2027-01-20",
+      "status": "1",
+      "message": "机票：本次查询范围内暂无票源。已下发筛选条件（价格上限99999元），可能影响结果",
+      "systemMessage": ""
+    },
+    {
+      "date": "2027-01-25",
+      "status": "1",
+      "message": "机票：本次查询范围内暂无票源。已下发筛选条件（价格上限99999元），可能影响结果",
+      "systemMessage": ""
+    }
+  ]
+}
