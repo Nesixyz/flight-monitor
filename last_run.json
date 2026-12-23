@@ -1,20 +1,14 @@
 {
-  "time": "2026-12-23 01:29:55",
-  "queries": 20,
-  "api_failures": 5,
-  "unqueried_dates": 5,
-  "matching_legs": 46,
+  "time": "2026-12-23 19:13:26",
+  "queries": 5,
+  "api_failures": 3,
+  "unqueried_dates": 18,
+  "matching_legs": 3,
   "cheapest_economy_seen": {
     "return": {
-      "price": 2742.0,
-      "date": "2027-01-08",
-      "flight": "阿提哈德EY867 > 阿提哈德EY033",
-      "baggage": "likely"
-    },
-    "outbound": {
-      "price": 3721.0,
-      "date": "2026-12-31",
-      "flight": "国航CA934 > 国航CA1521",
+      "price": 3609.0,
+      "date": "2027-01-01",
+      "flight": "长荣航空BR751 > 长荣航空BR087",
       "baggage": "likely"
     }
   },
@@ -22,7 +16,7 @@
     {
       "date": "2026-12-23",
       "status": "1",
-      "message": "机票：已查询的候选均超出指定价格上限",
+      "message": "机票：本次查询范围内暂无票源。已下发筛选条件（价格上限4000元），可能影响结果",
       "systemMessage": ""
     },
     {
@@ -32,19 +26,13 @@
       "systemMessage": ""
     },
     {
+      "date": "2027-01-02",
+      "status": "1",
+      "message": "机票：已查询的候选均超出指定价格上限",
+      "systemMessage": ""
+    },
+    {
       "date": "2026-12-25",
-      "status": "1",
-      "message": "机票：已查询的候选均超出指定价格上限",
-      "systemMessage": ""
-    },
-    {
-      "date": "2026-12-26",
-      "status": "1",
-      "message": "机票：已查询的候选均超出指定价格上限",
-      "systemMessage": ""
-    },
-    {
-      "date": "2026-12-27",
       "status": "1",
       "message": "机票：已查询的候选均超出指定价格上限",
       "systemMessage": ""
